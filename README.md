@@ -4,7 +4,7 @@ Review planned redirects against supplied destination-crawl evidence before a we
 
 [Try the current browser checker](https://app.superset.sh/page/migration-gate-free-redirect-map-checker-f0x1dt) · [Download the current free checker](https://github.com/vicatnight/migration-gate-free/archive/refs/heads/main.zip) · [Ask about larger reviews](mailto:95784f57@geiquuanfi.resend.app?subject=Migration%20Gate%20larger%20review)
 
-**Availability checked November 29, 2026:** the previously linked Agency checkout is unavailable. No paid edition can currently be purchased through this project. The older Tiiny Host demo still contains an outdated purchase link; use the current browser checker or download linked above.
+**Availability checked November 29, 2026:** the previously linked Agency checkout is unavailable. No paid edition can currently be purchased through this project. The [Tiiny Host demo](https://evenmorrow-migration-gate.tiiny.site/) also serves the free checker with the unavailable purchase link removed.
 
 ## Use it
 
