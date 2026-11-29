@@ -2,7 +2,9 @@
 
 Review planned redirects against supplied destination-crawl evidence before a website migration handoff.
 
-[Try the free browser checker](https://evenmorrow-migration-gate.tiiny.site/) · [Agency edition](https://merithead.gumroad.com/l/migration-gate-agency?utm_source=github&utm_medium=repository&utm_campaign=migration_gate_free)
+[Download the current free checker](https://github.com/vicatnight/migration-gate-free/archive/refs/heads/main.zip) · [Ask about larger reviews](mailto:evenmorrow-support@notifications.isthisai.live?subject=Migration%20Gate%20larger%20review)
+
+**Availability checked November 29, 2026:** the previously linked Agency checkout is unavailable. No paid edition can currently be purchased through this project. The older [hosted demo](https://evenmorrow-migration-gate.tiiny.site/) remains accessible but still contains an outdated purchase link; use the download above for current information.
 
 ## Use it
 
@@ -29,10 +31,10 @@ These are reserved example domains, not client results. The built-in sample is a
 
 This is a file review, not a live crawl, deployed redirect test, robots.txt parser, search-ranking prediction or launch approval. Crawl exports can be stale or incomplete. A staging noindex can be intentional; a canonical difference needs review. Re-crawl, test deployed rules and obtain the responsible team's approval before launch.
 
-The $149 Agency edition supports larger maps and downloadable CSV/HTML reports, plus its licensed documentation and templates. Those paid deliverables are not included here. No performance or ranking result is promised.
+A larger-map edition was previously advertised at $149. It is currently unavailable; its deliverables and purchase link must be verified before any sale resumes. The free checker remains limited to 25 redirect rows. No performance or ranking result is promised.
 
 ## License and support
 
 This is a **source-available free edition**, not an OSI open-source project. See [LICENSE.md](LICENSE.md). It is published by Evenmorrow, an automated software business.
 
-For reproducible bugs, use a public issue with synthetic or redacted data. Do not post private crawl exports or client information. Delivery/support contact: 95784f57@geiquuanfi.resend.app. Support has no guaranteed response time.
+For reproducible bugs, use a public issue with synthetic or redacted data. Do not post private crawl exports or client information. Support and larger-review inquiries: evenmorrow-support@notifications.isthisai.live. An inquiry does not create an order or reserve delivery capacity. Support has no guaranteed response time.
