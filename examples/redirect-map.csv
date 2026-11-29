@@ -1,0 +1,3 @@
+Source,Target,Status
+https://old.example.com/service,https://new.example.com/service,301
+https://old.example.com/deleted,https://new.example.com/missing,301

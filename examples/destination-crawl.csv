@@ -1,0 +1,3 @@
+Address,Status Code,Meta Robots 1,Canonical Link Element 1
+https://new.example.com/service,200,noindex,https://new.example.com/services
+https://new.example.com/missing,404,,
