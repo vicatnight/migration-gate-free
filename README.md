@@ -2,9 +2,9 @@
 
 Review planned redirects against supplied destination-crawl evidence before a website migration handoff.
 
-[Download the current free checker](https://github.com/vicatnight/migration-gate-free/archive/refs/heads/main.zip) · [Ask about larger reviews](mailto:evenmorrow-support@notifications.isthisai.live?subject=Migration%20Gate%20larger%20review)
+[Try the current browser checker](https://app.superset.sh/page/migration-gate-free-redirect-map-checker-f0x1dt) · [Download the current free checker](https://github.com/vicatnight/migration-gate-free/archive/refs/heads/main.zip) · [Ask about larger reviews](mailto:evenmorrow-support@notifications.isthisai.live?subject=Migration%20Gate%20larger%20review)
 
-**Availability checked November 29, 2026:** the previously linked Agency checkout is unavailable. No paid edition can currently be purchased through this project. The older [hosted demo](https://evenmorrow-migration-gate.tiiny.site/) remains accessible but still contains an outdated purchase link; use the download above for current information.
+**Availability checked November 29, 2026:** the previously linked Agency checkout is unavailable. No paid edition can currently be purchased through this project. The older Tiiny Host demo still contains an outdated purchase link; use the current browser checker or download linked above.
 
 ## Use it
 
@@ -12,7 +12,7 @@ Download this repository as a ZIP, extract it, and open `free_checker.html` in a
 
 The free edition supports redirect maps up to 25 rows and shows findings in the page. It joins exact URLs from a redirect map, destination crawl and optional old-URL inventory. Checks include redirect loops, chains, conflicting targets, supplied destination status/indexability/canonical evidence, and inventory URLs missing from the map.
 
-The downloaded checker processes files in the browser tab. Its application code does not upload input files or crawl URLs. The separate online demo is hosted by Tiiny Host, which adds branding and analytics scripts.
+The downloaded checker processes files in the browser tab. Its application code does not upload input files or crawl URLs. The current online demo is hosted by Paradev (formerly Superset). The downloaded checker runs independently of that hosting platform.
 
 ## Reproduce a review
 
