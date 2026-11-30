@@ -34,6 +34,17 @@ Match the exact destination environment: a production URL in the map will not au
 
 Screaming Frog's documented **All Redirects** report contains `Address`, `Final Address`, `Final Status Code`, and numbered intermediate hops. This is a different layout, not a destination crawl or planned map that Migration Gate can import unchanged. In that report, `Address` identifies the starting URL while the final status describes another URL. Do not rename `Final Status Code` alone to `Status Code`: that would attach evidence to the wrong address. Do not flatten a chain to its final URL when the purpose is to inspect its intermediate rules.
 
+## A clean map and HTTP 200 are not deployment verification
+
+Two public issue reports illustrate why a supplied-file review has limits:
+
+- [A GitHub Pages maintainer reported a redirect loop behind HTTP 200 responses](https://github.com/wafer-space/wafer-space.github.io/issues/152). An HTML meta-refresh and JavaScript redirect sent a page to another URL that served the same file. A status-only check did not reveal the loop.
+- [A Wagtail maintainer reported loops involving trailing-slash normalization](https://github.com/wagtail/wagtail/issues/11659). CMS behavior can add a redirect that is not an explicit row in your map.
+
+These are maintainer reports, read November 30, 2026; we have not reproduced those sites or frameworks. Migration Gate does not parse destination HTML, execute JavaScript or emulate CMS routing. It cannot infer those behaviors from a numeric status or missing map rows. Its graph findings cover the supplied relationships, not every redirect the deployed site might perform.
+
+After reviewing the map, verify deployed behavior with tools appropriate to the site: HTTP redirect traces for server redirects, and browser or build-output checks when HTML/JavaScript redirects or path aliases are involved. Retain the final URL and the method used to check it. A clean Migration Gate report is not a deployment pass.
+
 ## Try a prepared example
 
 Load [redirect-map.csv](redirect-map.csv) as the map and [destination-crawl.csv](destination-crawl.csv) as the crawl, with inventory empty. Expect **one error and two warnings**: `DESTINATION_NOT_200`, `DESTINATION_INDEXABILITY`, and `CANONICAL_DIFFERS`.
