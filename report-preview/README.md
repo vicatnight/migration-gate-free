@@ -21,6 +21,10 @@ Load the three public example files into the [free 25-row checker](https://migra
 
 In the [US$49 paid kit](https://merithead.gumroad.com/l/migration-gate-agency?utm_source=github&utm_medium=report_preview), use **Export findings CSV** and **Save review report**. The paid kit supports 5,000 redirect rows and one organization with up to five users. Read its input, license and delivery limits before buying. Generated report timestamps vary between runs.
 
+## Follow a finding through review
+
+[See one worked handoff example](handoff-example.md): a supplied 404 becomes an open review item with a proposed action, responsible role and evidence needed for a decision. These are manually written suggestions for this synthetic case, not automated assignments or completed repairs. The exported files below remain unchanged.
+
 ## File integrity
 
 - `migration-gate-findings.csv` — 677 bytes; SHA-256 `9b9e2c152212df48004b35f32dccdcf75705aaf91b3a021ae0aa5c7cbcf08637`.
