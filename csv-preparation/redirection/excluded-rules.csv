@@ -1,0 +1,4 @@
+original_record,source,target,regex,code,type,plugin_status,reason
+4,"^/old/(.+)$","/new/$1",1,301,"url","active","Regex rule: excluded from literal-map analysis; inspect matching and replacement behavior separately."
+5,"/paused","/later",0,301,"url","disabled","Disabled rule: excluded from the active map; review intended activation separately."
+6,"/gone","",0,410,"error","active","Error action: HTTP 410 has no redirect target; review separately from URL redirects."

@@ -1,0 +1,102 @@
+{
+  "checked_at_utc": "2026-11-30T17:36:09.612Z",
+  "fixture_kind": "AI-created source-derived synthetic example; not an actual plugin export, installation or customer validation",
+  "upstream": {
+    "repository": "johngodley/redirection",
+    "commit": "690fe1d54961688a3ac28c417edb51f046bb875e",
+    "file": "includes/import-export/format/class-csv.php",
+    "blob_sha": "0b5a5b551e7cbe18369468db33527020a5f2cefa"
+  },
+  "checker": {
+    "logic_version": "1.0.3",
+    "public_source_sha256": "84d0a5b90bd90d138fa78eb80ae513d9db55f7482efeaea935ee769a133f64c7",
+    "core_sha256": "7ff2cc05ca86897240bfe28583c77e6845a141e833e3105a9c7e0f62a2e1e6ba",
+    "url": "https://migration-gate-free.onrender.com/"
+  },
+  "method": "Extracted unchanged parseCSV/analyze function bytes from verified published checker source and evaluated in isolated Node vm with URL. Exactly one analyze call for this prepared fixture. No browser, plugin execution, network requests or live WordPress site used.",
+  "inputs": {
+    "map_file": "prepared-map.csv",
+    "crawl_file": null,
+    "inventory_file": null,
+    "options": {
+      "limit": 25,
+      "sourceBase": "https://site.example/",
+      "targetBase": "https://site.example/"
+    }
+  },
+  "files": {
+    "export-shaped.csv": {
+      "bytes": 404,
+      "sha256": "a3806adcfe8f2f024abb8909c3e04c07af18e88d1c7b2d6e43772af4893076ca"
+    },
+    "prepared-map.csv": {
+      "bytes": 71,
+      "sha256": "8b0982693236eac1ce9a31ba6ad37805aeea72b401afb678b837815853891f7a"
+    },
+    "excluded-rules.csv": {
+      "bytes": 471,
+      "sha256": "95fdfeb90e78fb0b772b24e13aba87eeeaed682d2b5de3f5dba3e8c834f2f22a"
+    },
+    "README.md": {
+      "bytes": 4762,
+      "sha256": "58de90f0f155df4835dd601c4f2cc64af656ec6d2bc7b6a8ecbe0a77986d00d5"
+    }
+  },
+  "expected": {
+    "rows": 2,
+    "validRows": 2,
+    "errors": 0,
+    "warnings": 1,
+    "infos": 0,
+    "issue_codes": [
+      "TEMPORARY_REDIRECT"
+    ]
+  },
+  "observed": {
+    "version": "1.0.3",
+    "rows": 2,
+    "validRows": 2,
+    "sources": 2,
+    "terminalTargets": 2,
+    "crawlRows": 0,
+    "inventoryCount": 0,
+    "missingCoverage": 0,
+    "errors": 0,
+    "warnings": 1,
+    "infos": 0,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "TEMPORARY_REDIRECT",
+        "source": "https://site.example/temporary",
+        "target": "https://site.example/soon",
+        "detail": "Map specifies 302; confirm whether a permanent move is intended.",
+        "row": 3
+      }
+    ],
+    "limitations": [
+      "Static CSV analysis only. No live requests or server configuration evaluation.",
+      "Case, trailing slashes and query strings are preserved. URL parsing normalizes host case, default ports and dot segments. Fragments are excluded from route identity.",
+      "No assessment of topical relevance, traffic loss, robots.txt, JavaScript, wildcard/regex rules, canonical chains or complete crawl coverage.",
+      "A clean result is not launch approval. Verify deployed redirects and indexing separately."
+    ]
+  },
+  "assertions_passed": true,
+  "limits": [
+    "No supplied crawl: destination status/indexability not checked.",
+    "No supplied inventory: coverage not checked.",
+    "No regex, plugin matching conditions, rule ordering or deployed behavior validation."
+  ],
+  "browser_verification": {
+    "at_utc": "2026-11-30T17:37:09.256223+00:00",
+    "method": "Local desktopChrome opened unchanged free_checker.html; pasted the supplied preparedCSV, entered both documented bases and clicked Review files once. HTTP(S) page requests were blocked and counted.",
+    "checker_sha256": "84d0a5b90bd90d138fa78eb80ae513d9db55f7482efeaea935ee769a133f64c7",
+    "prepared_map_sha256": "8b0982693236eac1ce9a31ba6ad37805aeea72b401afb678b837815853891f7a",
+    "stats": "2\nredirect rows\n0\nerror findings\n1\nwarning findings\n0\nunmapped inventory URLs",
+    "scope": "2 valid map rows \u00b7 2 distinct sources \u00b7 2 terminal destinations \u00b7 0 crawl rows \u00b7 0 inventory URLs. No destination crawl supplied: live destination status and indexability remain unchecked. No old inventory supplied: coverage remains unchecked.",
+    "findings": "WARNING\nTEMPORARY_REDIRECT\nMap record 3\n\thttps://site.example/temporary\n\u2192 https://site.example/soon\n\tMap specifies 302; confirm whether a permanent move is intended.",
+    "finding_rows": 1,
+    "network_attempts": [],
+    "passed": true
+  }
+}
