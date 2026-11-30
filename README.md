@@ -18,6 +18,8 @@ The downloaded checker processes files in the browser tab. Its application code 
 
 **Prepare your CSVs before a review:** [column checklist and a two-file synthetic example](csv-preparation/). This explains numeric status columns, recognized canonical headers, and why an All Redirects chain report cannot be imported unchanged.
 
+**Choose the task before buying:** [compare free alternatives and Migration Gate's supplied-evidence workflow](buying-guide.md).
+
 ## Reproduce a review
 
 **Inspect the paid edition’s output before buying:** [read a synthetic exported report](https://migration-gate-free.onrender.com/report-preview/migration-gate-review.html) or [view the actual CSV/HTML files and reproduction notes](report-preview/). These historical 1.0.2 outputs use the public fixture below and contain one error and three warnings; they are AI-created examples, not customer results.
