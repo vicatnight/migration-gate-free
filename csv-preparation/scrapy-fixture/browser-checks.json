@@ -1,0 +1,80 @@
+{
+  "free": {
+    "tested_at_utc": "2026-11-30T11:20:36.005Z",
+    "app": "free1.0.3",
+    "method": "Local Chrome normal textarea entry and Review files button. Real HTTP fixture observed through custom Scrapy2.20.0 spider/native CSV exporter; not a standard SEO-suite export or independent human session.",
+    "results": [
+      {
+        "name": "raw-custom-export-requires-header-preparation",
+        "passed": true,
+        "actual": {
+          "error": "Destination crawl needs Address and Status Code columns.",
+          "rows": [],
+          "stats": ""
+        },
+        "codes": []
+      },
+      {
+        "name": "prepared-live-fixture-export",
+        "passed": true,
+        "actual": {
+          "error": "",
+          "rows": [
+            "ERROR\nDESTINATION_NOT_200\n\t\u2014\n\u2192 http://127.0.0.1:40775/missing\n\tSupplied crawl reports HTTP 404; this is not a live request.",
+            "WARNING\nDESTINATION_INDEXABILITY\n\t\u2014\n\u2192 http://127.0.0.1:40775/noindex\n\tReview indexing evidence: noindex, follow. May be intentional on staging.",
+            "WARNING\nDESTINATION_INDEXABILITY\n\t\u2014\n\u2192 http://127.0.0.1:40775/header-noindex\n\tReview indexing evidence: noindex. May be intentional on staging.",
+            "WARNING\nCANONICAL_DIFFERS\n\t\u2014\n\u2192 http://127.0.0.1:40775/canonical-mismatch\n\tSupplied canonical points to http://127.0.0.1:40775/new?source=canonical,example. Confirm intended production canonical.",
+            "WARNING\nDESTINATION_NOT_200\n\t\u2014\n\u2192 http://127.0.0.1:40775/redirect\n\tSupplied crawl reports HTTP 301; this is not a live request."
+          ],
+          "stats": "6\nredirect rows\n1\nerror findings\n4\nwarning findings\n0\nunmapped inventory URLs"
+        },
+        "codes": [
+          "CANONICAL_DIFFERS",
+          "DESTINATION_INDEXABILITY",
+          "DESTINATION_INDEXABILITY",
+          "DESTINATION_NOT_200",
+          "DESTINATION_NOT_200"
+        ]
+      }
+    ]
+  },
+  "paid": {
+    "tested_at_utc": "2026-11-30T11:21:38.452Z",
+    "app": "paid1.0.3",
+    "method": "Local Chrome normal textarea entry and Review files button. Real HTTP fixture observed through custom Scrapy2.20.0 spider/native CSV exporter; not a standard SEO-suite export or independent human session.",
+    "results": [
+      {
+        "name": "raw-custom-export-requires-header-preparation",
+        "passed": true,
+        "actual": {
+          "error": "Destination crawl needs Address and Status Code columns.",
+          "rows": [],
+          "stats": ""
+        },
+        "codes": []
+      },
+      {
+        "name": "prepared-live-fixture-export",
+        "passed": true,
+        "actual": {
+          "error": "",
+          "rows": [
+            "ERROR\nDESTINATION_NOT_200\n\t\u2014\n\u2192 http://127.0.0.1:40775/missing\n\tSupplied crawl reports HTTP 404; this is not a live request.",
+            "WARNING\nDESTINATION_INDEXABILITY\n\t\u2014\n\u2192 http://127.0.0.1:40775/noindex\n\tReview indexing evidence: noindex, follow. May be intentional on staging.",
+            "WARNING\nDESTINATION_INDEXABILITY\n\t\u2014\n\u2192 http://127.0.0.1:40775/header-noindex\n\tReview indexing evidence: noindex. May be intentional on staging.",
+            "WARNING\nCANONICAL_DIFFERS\n\t\u2014\n\u2192 http://127.0.0.1:40775/canonical-mismatch\n\tSupplied canonical points to http://127.0.0.1:40775/new?source=canonical,example. Confirm intended production canonical.",
+            "WARNING\nDESTINATION_NOT_200\n\t\u2014\n\u2192 http://127.0.0.1:40775/redirect\n\tSupplied crawl reports HTTP 301; this is not a live request."
+          ],
+          "stats": "6\nredirect rows\n1\nerror findings\n4\nwarning findings\n0\nunmapped inventory URLs"
+        },
+        "codes": [
+          "CANONICAL_DIFFERS",
+          "DESTINATION_INDEXABILITY",
+          "DESTINATION_INDEXABILITY",
+          "DESTINATION_NOT_200",
+          "DESTINATION_NOT_200"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+Source,Target,Status
+http://127.0.0.1:40775/legacy-1,http://127.0.0.1:40775/new,301
+http://127.0.0.1:40775/legacy-2,http://127.0.0.1:40775/missing,301
+http://127.0.0.1:40775/legacy-3,http://127.0.0.1:40775/noindex,301
+http://127.0.0.1:40775/legacy-4,http://127.0.0.1:40775/header-noindex,301
+http://127.0.0.1:40775/legacy-5,http://127.0.0.1:40775/canonical-mismatch,301
+http://127.0.0.1:40775/legacy-6,http://127.0.0.1:40775/redirect,301

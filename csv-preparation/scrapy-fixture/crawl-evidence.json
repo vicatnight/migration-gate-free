@@ -1,0 +1,28 @@
+{
+  "crawler": "Scrapy2.20.0",
+  "custom_original_spider": true,
+  "base_url": "http://127.0.0.1:40775",
+  "observed_rows": 7,
+  "request_count": 8,
+  "statuses": {
+    "/": 200,
+    "/redirect": 301,
+    "/canonical-mismatch": 200,
+    "/header-noindex": 200,
+    "/noindex": 200,
+    "/missing": 404,
+    "/new": 200
+  },
+  "redirects_followed": false,
+  "raw_export": "Native Scrapy CsvItemExporter; custom spider fields",
+  "prepared_copy": "Header mapping only, values preserved; Location excluded because this is a destination response snapshot, not a map",
+  "fixture": "AI-authored controlled localhost site, not a customer or real migration",
+  "sha256": {
+    "crawl-observed.csv": "49d78d9c677215d2b431ff5076ffaf6214a1e4747710d69300da5483220a128b",
+    "crawl-prepared.csv": "d377383db77c59bc70afd803431d62790fc8f7cae385bbe938ea93df4739d377",
+    "redirect-map.csv": "026997f31118105f688bee0f6dc11b30a583065cd5a202f8da8612e7ed0e290a",
+    "fixture_spider.py": "82f7e0c8f80cfeff2a84c9ebba73660f112ed3f94836602fd081d48d50912399",
+    "requirements-lock.txt": "60875807c1c6b0524d8c5306b3ddd6587a33c6d25898ee8eec008f3a76f1db67",
+    "free_checker.html": "e0a134b750a4af48a96b86ab5c8f7eebe1f59b5dfc35abe41644fc3729580b0a"
+  }
+}

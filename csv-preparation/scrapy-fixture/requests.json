@@ -1,0 +1,34 @@
+[
+  {
+    "path": "/robots.txt",
+    "status": 200
+  },
+  {
+    "path": "/",
+    "status": 200
+  },
+  {
+    "path": "/redirect",
+    "status": 301
+  },
+  {
+    "path": "/canonical-mismatch",
+    "status": 200
+  },
+  {
+    "path": "/header-noindex",
+    "status": 200
+  },
+  {
+    "path": "/noindex",
+    "status": 200
+  },
+  {
+    "path": "/missing",
+    "status": 404
+  },
+  {
+    "path": "/new",
+    "status": 200
+  }
+]

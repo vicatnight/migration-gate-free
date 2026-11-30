@@ -1,0 +1,8 @@
+Address,Status Code,Meta Robots 1,X-Robots-Tag 1,Canonical Link Element 1
+http://127.0.0.1:40775/,200,,,
+http://127.0.0.1:40775/redirect,301,,,
+http://127.0.0.1:40775/canonical-mismatch,200,,,"http://127.0.0.1:40775/new?source=canonical,example"
+http://127.0.0.1:40775/header-noindex,200,,noindex,http://127.0.0.1:40775/header-noindex
+http://127.0.0.1:40775/noindex,200,"noindex, follow",,http://127.0.0.1:40775/noindex
+http://127.0.0.1:40775/missing,404,,,
+http://127.0.0.1:40775/new,200,,,http://127.0.0.1:40775/new
