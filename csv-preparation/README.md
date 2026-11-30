@@ -1,6 +1,6 @@
 # Prepare CSV inputs for Migration Gate
 
-For downloaded free checker and paid version 1.0.3. Updated November 30, 2026. The hosted checker may still show an earlier version until deployment completes; inspect its version label. The column aliases below are unchanged from 1.0.2.
+For downloaded free checker and paid version 1.0.3. Updated November 30, 2026. The hosted Render checker was updated to the verified 1.0.3 application on November 30 at 11:04 UTC. The column aliases below are unchanged from 1.0.2.
 
 Keep the original exports unchanged. Make a working copy with the columns below, using UTF-8 CSV or TSV and the header on the first row. This checklist helps you assess input compatibility before buying. The checker reviews supplied evidence; it does not fetch URLs or verify deployed redirects.
 
