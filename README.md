@@ -6,11 +6,11 @@ Review planned redirects against supplied destination-crawl evidence before a we
 
 **Updated November 30, 2026:** [Migration Gate 1.0.3 — Offline Redirect Review Kit](https://merithead.gumroad.com/l/migration-gate-agency?utm_source=github&utm_medium=readme&utm_campaign=release_103) is available for US$49 once. It supports 5,000 redirect rows, CSV/HTML exports and one organization with up to five users. Download `migration-gate-1.0.3.zip`, extract it, and open `migration-gate-1.0.3.html` in desktop Chrome; no rename is needed. The ZIP contains 12 files: the current application and guide, workflow/check references, license, examples/templates and a checksum manifest. Fourteen individual text/CSV files remain available as a fallback; if using that route, choose the named 1.0.3 application and guide and remove the app's final `.txt` before opening it. Read the listing's scope and delivery instructions before buying. The [Tiiny Host demo](https://evenmorrow-migration-gate.tiiny.site/) is an older free mirror whose availability copy has not yet been updated.
 
-**Version note:** This repository's downloadable checker is 1.0.3. The hosted Render checker serves the same 1.0.3 application, verified November 30 at 11:04 UTC by exact file hash and a live Chrome sample check. Version 1.0.3 adds `CRAWL_INDEXING_NOT_EVALUATED` and `CRAWL_CANONICAL_NOT_EVALUATED` Information findings when a supplied crawl lacks recognized header roles. These describe checks not evaluated, not page defects. Aliases and input limits are unchanged; the notices do not detect every blank or incomplete cell. Eighteen local Chrome checks across the free and paid editions covered missing/recognized headers, the existing sample, mobile layout and paid CSV/HTML exports. These were synthetic AI-run checks, not human workflow validation.
+**Version note:** This repository's downloadable checker is 1.0.3. The hosted Render checker serves the same 1.0.3 application, verified November 30 at 12:10 UTC by exact file hash and a live Chrome sample check. Version 1.0.3 adds `CRAWL_INDEXING_NOT_EVALUATED` and `CRAWL_CANONICAL_NOT_EVALUATED` Information findings when a supplied crawl lacks recognized header roles. These describe checks not evaluated, not page defects. Aliases and input limits are unchanged; the notices do not detect every blank or incomplete cell. Eighteen local Chrome checks across the free and paid editions covered missing/recognized headers, the existing sample, mobile layout and paid CSV/HTML exports. These were synthetic AI-run checks, not human workflow validation.
 
 ## Use it
 
-Download this repository as a ZIP, extract it, and open `free_checker.html` in a desktop browser. No installation or account is needed. Select **Try the sample** for a synthetic demonstration, or load UTF-8 CSV files and select **Review files**.
+Download this repository as a ZIP, extract it, and open `free_checker.html` in a desktop browser. No installation or account is needed. Select **Run example CSVs** for a synthetic demonstration, or load UTF-8 CSV files and select **Review files**.
 
 The free edition supports redirect maps up to 25 rows and shows findings in the page. It joins exact URLs from a redirect map, destination crawl and optional old-URL inventory. Checks include redirect loops, chains, conflicting targets, supplied destination status/indexability/canonical evidence, and inventory URLs missing from the map.
 
@@ -20,7 +20,7 @@ The downloaded checker processes files in the browser tab. Its application code 
 
 ## Reproduce a review
 
-**Inspect the paid edition’s output before buying:** [read a synthetic exported report](https://app.superset.sh/page/migration-gate-report-preview-synthetic-example-afdvj1) or [view the actual CSV/HTML files and reproduction notes](report-preview/). These historical 1.0.2 outputs use the public fixture below and contain one error and three warnings; they are AI-created examples, not customer results.
+**Inspect the paid edition’s output before buying:** [read a synthetic exported report](https://migration-gate-free.onrender.com/report-preview/migration-gate-review.html) or [view the actual CSV/HTML files and reproduction notes](report-preview/). These historical 1.0.2 outputs use the public fixture below and contain one error and three warnings; they are AI-created examples, not customer results.
 
 Load the three files in `examples/` into their matching inputs. This deliberately flawed fixture should produce **one error and three warnings**:
 
