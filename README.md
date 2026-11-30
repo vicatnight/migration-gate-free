@@ -14,6 +14,8 @@ The free edition supports redirect maps up to 25 rows and shows findings in the 
 
 The downloaded checker processes files in the browser tab. Its application code does not upload input files or crawl URLs. The current online checker is hosted by Render. The downloaded checker runs independently of that hosting platform.
 
+**Prepare your CSVs before a review:** [column checklist and a two-file synthetic example](csv-preparation/). This explains numeric status columns, recognized canonical headers, and why an All Redirects chain report cannot be imported unchanged.
+
 ## Reproduce a review
 
 **Inspect the paid edition’s output before buying:** [read a synthetic exported report](https://app.superset.sh/page/migration-gate-report-preview-synthetic-example-afdvj1) or [view the actual CSV/HTML files and reproduction notes](report-preview/). These outputs use the public fixture below and contain one error and three warnings; they are AI-created examples, not customer results.
