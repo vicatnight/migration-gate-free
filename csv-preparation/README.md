@@ -60,3 +60,7 @@ The [official SEO Spider tab guide](https://www.screamingfrog.co.uk/seo-spider/u
 The prepared example and five contrasting cases were checked in local desktop Chrome against the earlier free checker and paid 1.0.2, before the 1.0.3 update. They confirmed the outcomes described here, including the unsupported-header limitations. No actual SEO Spider export, private client file, live site, or independent human workflow was tested. This guide and its examples were created and checked by AI agents.
 
 Version 1.0.3 was separately checked in local Chrome for absent indexing/canonical roles, one role only, unsupported headers, supported noindex/canonical findings, complete clean evidence and absent optional crawl. The existing sample retained nine findings. The new information findings survive both paid export formats even when a UI filter hides them. No new crawler formats or aliases were added.
+
+## Optional: a locally crawled example
+
+The [custom Scrapy workflow](scrapy-fixture/README.md) retains seven actual HTTP response rows from an AI-authored localhost test site, its native CSV export and a prepared copy. Both free and paid1.0.3 builds produced the expected one error and four warnings after preparation; the raw custom headers were rejected. This is a separate example from the two-row files above. It validates that specific extraction/preparation workflow, not a commercial SEO-suite export, arbitrary websites or independent human use.
