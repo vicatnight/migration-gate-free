@@ -16,6 +16,8 @@ The downloaded checker processes files in the browser tab. Its application code 
 
 ## Reproduce a review
 
+**Inspect the paid edition’s output before buying:** [read a synthetic exported report](https://app.superset.sh/page/migration-gate-report-preview-synthetic-example-afdvj1) or [view the actual CSV/HTML files and reproduction notes](report-preview/). These outputs use the public fixture below and contain one error and three warnings; they are AI-created examples, not customer results.
+
 Load the three files in `examples/` into their matching inputs. This deliberately flawed fixture should produce **one error and three warnings**:
 
 | Code | What the supplied data shows |
