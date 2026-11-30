@@ -18,6 +18,8 @@ The downloaded checker processes files in the browser tab. Its application code 
 
 **Prepare your CSVs before a review:** [column checklist and a two-file synthetic example](csv-preparation/). This explains numeric status columns, recognized canonical headers, and why an All Redirects chain report cannot be imported unchanged.
 
+**Using WordPress Redirection?** [Prepare a literal-rule subset from its CSV format](csv-preparation/redirection/README.md). The plugin's activity `status` is not an HTTP code; the example explains column mapping, excluded rules and what remains unverified.
+
 **Choose the task before buying:** [compare free alternatives and Migration Gate's supplied-evidence workflow](buying-guide.md).
 
 ## Reproduce a review
