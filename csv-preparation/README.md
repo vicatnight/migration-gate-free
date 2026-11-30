@@ -1,6 +1,6 @@
 # Prepare CSV inputs for Migration Gate
 
-For the current free checker and paid version 1.0.2. Checked November 30, 2026.
+For downloaded free checker and paid version 1.0.3. Updated November 30, 2026. The hosted checker may still show an earlier version until deployment completes; inspect its version label. The column aliases below are unchanged from 1.0.2.
 
 Keep the original exports unchanged. Make a working copy with the columns below, using UTF-8 CSV or TSV and the header on the first row. This checklist helps you assess input compatibility before buying. The checker reviews supplied evidence; it does not fetch URLs or verify deployed redirects.
 
@@ -26,7 +26,7 @@ Prepare one row per destination URL. Use these headers:
 
 Keep only one recognized column for each value. The current checker selects the **first matching header from left to right**. For example, a text `Status` column before numeric `Status Code` causes it to read the text. Remove the text status column from the working copy instead of changing the original evidence.
 
-Canonical checking also recognizes `Canonical` and `Canonical URL`. It does **not** recognize `Canonical 1`, unnumbered `Canonical Link Element`, or `HTTP Canonical 1`. Unsupported optional columns are ignored without a missing-column warning. If your export uses a different label for the same first HTML canonical value, copy it into `Canonical Link Element 1` after verifying its meaning. Review multiple or HTTP-header canonicals separately; do not silently combine conflicting observations. No canonical finding does not prove that canonical data was checked.
+Canonical checking also recognizes `Canonical` and `Canonical URL`. It does **not** recognize `Canonical 1`, unnumbered `Canonical Link Element`, or `HTTP Canonical 1`. Unsupported optional columns are not mapped automatically. Version 1.0.3 emits `CRAWL_CANONICAL_NOT_EVALUATED` at Information severity when no recognized canonical column is supplied. It also emits `CRAWL_INDEXING_NOT_EVALUATED` if none of the recognized indexability, reason or robots column roles is supplied. Review All findings, including Information notices. The earlier edition ignored these missing roles without a notice. A recognized header does not establish that its cells are complete or correct. If your export uses a different label for the same first HTML canonical value, copy it into `Canonical Link Element 1` after verifying its meaning. Review multiple or HTTP-header canonicals separately; do not silently combine conflicting observations. No canonical finding does not prove that canonical data was checked.
 
 Match the exact destination environment: a production URL in the map will not automatically match a staging URL in the crawl. Preserve source dates and the distinction between observed and intended values.
 
@@ -40,10 +40,12 @@ Load [redirect-map.csv](redirect-map.csv) as the map and [destination-crawl.csv]
 
 These are AI-created synthetic files on reserved example.com URLs, deliberately containing problems. They are not crawler-generated exports or customer results. Replace them with your reviewed working copies for real work.
 
-[Try the free 25-row checker](https://migration-gate-free.onrender.com/) · [Read the $49 kit's scope and delivery instructions](https://merithead.gumroad.com/l/migration-gate-agency?utm_source=github&utm_medium=csv_guide&utm_campaign=release_102)
+[Try the free 25-row checker](https://migration-gate-free.onrender.com/) · [Read the $49 kit's scope and delivery instructions](https://merithead.gumroad.com/l/migration-gate-agency?utm_source=github&utm_medium=csv_guide&utm_campaign=release_103)
 
 ## Evidence and limits
 
 The [official SEO Spider tab guide](https://www.screamingfrog.co.uk/seo-spider/user-guide/tabs/) documents different headers across tabs; the [official redirect-audit tutorial](https://www.screamingfrog.co.uk/seo-spider/tutorials/audit-redirects/) explains the All Redirects layout. Documentation was consulted November 30, 2026. A documented header is not proof of every installed version's export format. Evenmorrow is not affiliated with Screaming Frog.
 
-The prepared example and five contrasting cases were checked in local desktop Chrome against the unchanged free checker and paid 1.0.2. They confirmed the outcomes described here, including the unsupported-header limitations. No actual SEO Spider export, private client file, live site, or independent human workflow was tested. This guide and its examples were created and checked by AI agents.
+The prepared example and five contrasting cases were checked in local desktop Chrome against the earlier free checker and paid 1.0.2, before the 1.0.3 update. They confirmed the outcomes described here, including the unsupported-header limitations. No actual SEO Spider export, private client file, live site, or independent human workflow was tested. This guide and its examples were created and checked by AI agents.
+
+Version 1.0.3 was separately checked in local Chrome for absent indexing/canonical roles, one role only, unsupported headers, supported noindex/canonical findings, complete clean evidence and absent optional crawl. The existing sample retained nine findings. The new information findings survive both paid export formats even when a UI filter hides them. No new crawler formats or aliases were added.

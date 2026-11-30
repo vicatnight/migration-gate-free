@@ -2,9 +2,11 @@
 
 Review planned redirects against supplied destination-crawl evidence before a website migration handoff.
 
-[Try the current browser checker](https://migration-gate-free.onrender.com/) · [Download the current free checker](https://github.com/vicatnight/migration-gate-free/archive/refs/heads/main.zip) · [Get the $49 offline review kit](https://merithead.gumroad.com/l/migration-gate-review?utm_source=github&utm_medium=readme&utm_campaign=release_102)
+[Try the current browser checker](https://migration-gate-free.onrender.com/) · [Download the current free checker](https://github.com/vicatnight/migration-gate-free/archive/refs/heads/main.zip) · [Get the $49 offline review kit](https://merithead.gumroad.com/l/migration-gate-agency?utm_source=github&utm_medium=readme&utm_campaign=release_103)
 
-**Updated November 30, 2026:** [Migration Gate 1.0.2 — Offline Redirect Review Kit](https://merithead.gumroad.com/l/migration-gate-review?utm_source=github&utm_medium=readme&utm_campaign=release_102) is available for US$49 once. It supports 5,000 redirect rows, CSV/HTML exports and one organization with up to five users. Delivery is 12 text/CSV files; remove the final `.txt` from the application filename before opening it in desktop Chrome. Read the listing's scope and delivery instructions before buying. The [Tiiny Host demo](https://evenmorrow-migration-gate.tiiny.site/) is an older free mirror whose availability copy has not yet been updated.
+**Updated November 30, 2026:** [Migration Gate 1.0.3 — Offline Redirect Review Kit](https://merithead.gumroad.com/l/migration-gate-agency?utm_source=github&utm_medium=readme&utm_campaign=release_103) is available for US$49 once. It supports 5,000 redirect rows, CSV/HTML exports and one organization with up to five users. Delivery is 14 text/CSV files: the current `migration-gate-1.0.3.html.txt` and `START-HERE-1.0.3.md`, plus twelve retained 1.0.2 files. Use the named 1.0.3 application and guide; remove the app's final `.txt` before opening it in desktop Chrome. Read the listing's scope and delivery instructions before buying. The [Tiiny Host demo](https://evenmorrow-migration-gate.tiiny.site/) is an older free mirror whose availability copy has not yet been updated.
+
+**Version note:** This repository's downloadable checker is 1.0.3. The hosted Render checker is awaiting this update; check its version label before comparing results. Version 1.0.3 adds `CRAWL_INDEXING_NOT_EVALUATED` and `CRAWL_CANONICAL_NOT_EVALUATED` Information findings when a supplied crawl lacks recognized header roles. These describe checks not evaluated, not page defects. Aliases and input limits are unchanged; the notices do not detect every blank or incomplete cell. Eighteen local Chrome checks across the free and paid editions covered missing/recognized headers, the existing sample, mobile layout and paid CSV/HTML exports. These were synthetic AI-run checks, not human workflow validation.
 
 ## Use it
 
@@ -18,7 +20,7 @@ The downloaded checker processes files in the browser tab. Its application code 
 
 ## Reproduce a review
 
-**Inspect the paid edition’s output before buying:** [read a synthetic exported report](https://app.superset.sh/page/migration-gate-report-preview-synthetic-example-afdvj1) or [view the actual CSV/HTML files and reproduction notes](report-preview/). These outputs use the public fixture below and contain one error and three warnings; they are AI-created examples, not customer results.
+**Inspect the paid edition’s output before buying:** [read a synthetic exported report](https://app.superset.sh/page/migration-gate-report-preview-synthetic-example-afdvj1) or [view the actual CSV/HTML files and reproduction notes](report-preview/). These historical 1.0.2 outputs use the public fixture below and contain one error and three warnings; they are AI-created examples, not customer results.
 
 Load the three files in `examples/` into their matching inputs. This deliberately flawed fixture should produce **one error and three warnings**:
 
