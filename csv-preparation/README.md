@@ -40,12 +40,13 @@ Screaming Frog's documented **All Redirects** report contains `Address`, `Final 
 
 ## A clean map and HTTP 200 are not deployment verification
 
-Two public issue reports illustrate why a supplied-file review has limits:
+Two public issue reports and Shopify's official guidance illustrate why a supplied-file review has limits:
 
 - [A GitHub Pages maintainer reported a redirect loop behind HTTP 200 responses](https://github.com/wafer-space/wafer-space.github.io/issues/152). An HTML meta-refresh and JavaScript redirect sent a page to another URL that served the same file. A status-only check did not reveal the loop.
 - [A Wagtail maintainer reported loops involving trailing-slash normalization](https://github.com/wagtail/wagtail/issues/11659). CMS behavior can add a redirect that is not an explicit row in your map.
+- [Shopify documents that redirects apply only to broken URLs](https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect). If the source path still loads a valid page, its redirect will not work. A valid map row does not establish that Shopify will execute it; check source-path eligibility and the actual routing on the destination store separately.
 
-These are maintainer reports, read November 30, 2026; we have not reproduced those sites or frameworks. Migration Gate does not parse destination HTML, execute JavaScript or emulate CMS routing. It cannot infer those behaviors from a numeric status or missing map rows. Its graph findings cover the supplied relationships, not every redirect the deployed site might perform.
+The GitHub Pages and Wagtail examples are maintainer reports, read November 30, 2026; we have not reproduced those sites or frameworks. The Shopify rule was reviewed through an indexed extract of its official help on the same date, not a live store test. Migration Gate does not parse destination HTML, execute JavaScript or emulate CMS routing. It cannot infer those behaviors from a numeric status or missing map rows. Its graph findings cover the supplied relationships, not every redirect the deployed site might perform.
 
 After reviewing the map, verify deployed behavior with tools appropriate to the site: HTTP redirect traces for server redirects, and browser or build-output checks when HTML/JavaScript redirects or path aliases are involved. Retain the final URL and the method used to check it. A clean Migration Gate report is not a deployment pass.
 
