@@ -2,9 +2,9 @@
 
 Review planned redirects against supplied destination-crawl evidence before a website migration handoff.
 
-[Try the current browser checker](https://app.superset.sh/page/migration-gate-free-redirect-map-checker-f0x1dt) · [Download the current free checker](https://github.com/vicatnight/migration-gate-free/archive/refs/heads/main.zip) · [Ask about larger reviews](mailto:95784f57@geiquuanfi.resend.app?subject=Migration%20Gate%20larger%20review)
+[Try the current browser checker](https://app.superset.sh/page/migration-gate-free-redirect-map-checker-f0x1dt) · [Download the current free checker](https://github.com/vicatnight/migration-gate-free/archive/refs/heads/main.zip) · [Get the $49 offline review kit](https://merithead.gumroad.com/l/migration-gate-review?utm_source=github&utm_medium=readme&utm_campaign=release_102)
 
-**Availability checked November 29, 2026:** the previously linked Agency checkout is unavailable. No paid edition can currently be purchased through this project. The [Tiiny Host demo](https://evenmorrow-migration-gate.tiiny.site/) also serves the free checker with the unavailable purchase link removed.
+**Updated November 30, 2026:** [Migration Gate 1.0.2 — Offline Redirect Review Kit](https://merithead.gumroad.com/l/migration-gate-review?utm_source=github&utm_medium=readme&utm_campaign=release_102) is available for US$49 once. It supports 5,000 redirect rows, CSV/HTML exports and one organization with up to five users. Delivery is 12 text/CSV files; remove the final `.txt` from the application filename before opening it in desktop Chrome. Read the listing's scope and delivery instructions before buying. The [Tiiny Host demo](https://evenmorrow-migration-gate.tiiny.site/) is an older free mirror whose availability copy has not yet been updated.
 
 ## Use it
 
@@ -31,7 +31,7 @@ These are reserved example domains, not client results. The built-in sample is a
 
 This is a file review, not a live crawl, deployed redirect test, robots.txt parser, search-ranking prediction or launch approval. Crawl exports can be stale or incomplete. A staging noindex can be intentional; a canonical difference needs review. Re-crawl, test deployed rules and obtain the responsible team's approval before launch.
 
-A larger-map edition was previously advertised at $149. It is currently unavailable; its deliverables and purchase link must be verified before any sale resumes. The free checker remains limited to 25 redirect rows. No performance or ranking result is promised.
+The free checker remains limited to 25 redirect rows and displays findings in the page. The paid kit adds larger maps and downloadable reports; it does not add live crawling, consulting or migration execution. The software was created and tested by AI agents with synthetic fixtures. Automated checks are not independent customer validation or a performance/ranking promise.
 
 ## License and support
 
