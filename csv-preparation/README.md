@@ -10,6 +10,10 @@ Use `Source`, `Target`, and an optional numeric `Status` such as `301` or `308`.
 
 If reusing observed redirect rows, review their meaning first. Copy the source address into `Source`, the **immediate** destination into `Target`, and the numeric redirect code into `Status`. A column named `Redirect URI` is not recognized automatically. A text value such as `HTTP Redirect` or `Moved Permanently` is not a numeric redirect code.
 
+## WordPress Redirection exports
+
+Redirection's `status` column records active/disabled state; its `code` column contains the HTTP response code. Raw exports are not directly compatible, and the checker does not filter on the plugin's regex or activity flags. Follow the [Redirection preparation example](redirection/README.md) to retain suitable enabled literal URL rules and map `source,target,code` into `Source,Target,Status`. It includes original synthetic fixtures, exclusions and verified results, based on a pinned exporter source—not a running WordPress installation or customer test.
+
 ## 2. Destination crawl
 
 Prepare one row per destination URL. Use these headers:
