@@ -1,0 +1,49 @@
+# Prepare CSV inputs for Migration Gate
+
+For the current free checker and paid version 1.0.2. Checked November 30, 2026.
+
+Keep the original exports unchanged. Make a working copy with the columns below, using UTF-8 CSV or TSV and the header on the first row. This checklist helps you assess input compatibility before buying. The checker reviews supplied evidence; it does not fetch URLs or verify deployed redirects.
+
+## 1. Planned redirect map
+
+Use `Source`, `Target`, and an optional numeric `Status` such as `301` or `308`. Include the relevant existing rules as well as planned changes, so a chain through an existing rule is visible. Observed redirects from a crawl are not automatically the intended migration plan.
+
+If reusing observed redirect rows, review their meaning first. Copy the source address into `Source`, the **immediate** destination into `Target`, and the numeric redirect code into `Status`. A column named `Redirect URI` is not recognized automatically. A text value such as `HTTP Redirect` or `Moved Permanently` is not a numeric redirect code.
+
+## 2. Destination crawl
+
+Prepare one row per destination URL. Use these headers:
+
+| Header | Value to retain |
+| --- | --- |
+| `Address` | The URL whose response this row describes. |
+| `Status Code` | Numeric HTTP response, such as `200` or `404`. Required. |
+| `Indexability` | Optional indexability label from the export. |
+| `Indexability Status` | Optional reason from the export. |
+| `Meta Robots 1` | Optional robots directive string. |
+| `X-Robots-Tag 1` | Optional HTTP robots directive string. |
+| `Canonical Link Element 1` | Optional first HTML canonical URL. |
+
+Keep only one recognized column for each value. The current checker selects the **first matching header from left to right**. For example, a text `Status` column before numeric `Status Code` causes it to read the text. Remove the text status column from the working copy instead of changing the original evidence.
+
+Canonical checking also recognizes `Canonical` and `Canonical URL`. It does **not** recognize `Canonical 1`, unnumbered `Canonical Link Element`, or `HTTP Canonical 1`. Unsupported optional columns are ignored without a missing-column warning. If your export uses a different label for the same first HTML canonical value, copy it into `Canonical Link Element 1` after verifying its meaning. Review multiple or HTTP-header canonicals separately; do not silently combine conflicting observations. No canonical finding does not prove that canonical data was checked.
+
+Match the exact destination environment: a production URL in the map will not automatically match a staging URL in the crawl. Preserve source dates and the distinction between observed and intended values.
+
+## 3. Avoid the chain-report trap
+
+Screaming Frog's documented **All Redirects** report contains `Address`, `Final Address`, `Final Status Code`, and numbered intermediate hops. This is a different layout, not a destination crawl or planned map that Migration Gate can import unchanged. In that report, `Address` identifies the starting URL while the final status describes another URL. Do not rename `Final Status Code` alone to `Status Code`: that would attach evidence to the wrong address. Do not flatten a chain to its final URL when the purpose is to inspect its intermediate rules.
+
+## Try a prepared example
+
+Load [redirect-map.csv](redirect-map.csv) as the map and [destination-crawl.csv](destination-crawl.csv) as the crawl, with inventory empty. Expect **one error and two warnings**: `DESTINATION_NOT_200`, `DESTINATION_INDEXABILITY`, and `CANONICAL_DIFFERS`.
+
+These are AI-created synthetic files on reserved example.com URLs, deliberately containing problems. They are not crawler-generated exports or customer results. Replace them with your reviewed working copies for real work.
+
+[Try the free 25-row checker](https://migration-gate-free.onrender.com/) · [Read the $49 kit's scope and delivery instructions](https://merithead.gumroad.com/l/migration-gate-agency?utm_source=github&utm_medium=csv_guide&utm_campaign=release_102)
+
+## Evidence and limits
+
+The [official SEO Spider tab guide](https://www.screamingfrog.co.uk/seo-spider/user-guide/tabs/) documents different headers across tabs; the [official redirect-audit tutorial](https://www.screamingfrog.co.uk/seo-spider/tutorials/audit-redirects/) explains the All Redirects layout. Documentation was consulted November 30, 2026. A documented header is not proof of every installed version's export format. Evenmorrow is not affiliated with Screaming Frog.
+
+The prepared example and five contrasting cases were checked in local desktop Chrome against the unchanged free checker and paid 1.0.2. They confirmed the outcomes described here, including the unsupported-header limitations. No actual SEO Spider export, private client file, live site, or independent human workflow was tested. This guide and its examples were created and checked by AI agents.

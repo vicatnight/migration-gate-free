@@ -1,0 +1,3 @@
+Address,Status Code,Indexability,Indexability Status,Meta Robots 1,X-Robots-Tag 1,Canonical Link Element 1
+https://example.com/new-a,200,Indexable,,index,,https://example.com/preferred-a
+https://example.com/new-b,404,Non-Indexable,Client Error,,,
