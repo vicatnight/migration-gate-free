@@ -2,7 +2,7 @@
 
 Review planned redirects against supplied destination-crawl evidence before a website migration handoff.
 
-[Try the current browser checker](https://app.superset.sh/page/migration-gate-free-redirect-map-checker-f0x1dt) · [Download the current free checker](https://github.com/vicatnight/migration-gate-free/archive/refs/heads/main.zip) · [Get the $49 offline review kit](https://merithead.gumroad.com/l/migration-gate-review?utm_source=github&utm_medium=readme&utm_campaign=release_102)
+[Try the current browser checker](https://migration-gate-free.onrender.com/) · [Download the current free checker](https://github.com/vicatnight/migration-gate-free/archive/refs/heads/main.zip) · [Get the $49 offline review kit](https://merithead.gumroad.com/l/migration-gate-review?utm_source=github&utm_medium=readme&utm_campaign=release_102)
 
 **Updated November 30, 2026:** [Migration Gate 1.0.2 — Offline Redirect Review Kit](https://merithead.gumroad.com/l/migration-gate-review?utm_source=github&utm_medium=readme&utm_campaign=release_102) is available for US$49 once. It supports 5,000 redirect rows, CSV/HTML exports and one organization with up to five users. Delivery is 12 text/CSV files; remove the final `.txt` from the application filename before opening it in desktop Chrome. Read the listing's scope and delivery instructions before buying. The [Tiiny Host demo](https://evenmorrow-migration-gate.tiiny.site/) is an older free mirror whose availability copy has not yet been updated.
 
@@ -12,7 +12,7 @@ Download this repository as a ZIP, extract it, and open `free_checker.html` in a
 
 The free edition supports redirect maps up to 25 rows and shows findings in the page. It joins exact URLs from a redirect map, destination crawl and optional old-URL inventory. Checks include redirect loops, chains, conflicting targets, supplied destination status/indexability/canonical evidence, and inventory URLs missing from the map.
 
-The downloaded checker processes files in the browser tab. Its application code does not upload input files or crawl URLs. The current online demo is hosted by Paradev (formerly Superset). The downloaded checker runs independently of that hosting platform.
+The downloaded checker processes files in the browser tab. Its application code does not upload input files or crawl URLs. The current online checker is hosted by Render. The downloaded checker runs independently of that hosting platform.
 
 ## Reproduce a review
 
