@@ -33,4 +33,4 @@ Try the free checker with a small representative slice and follow the [CSV prepa
 
 Paying increases the limits and adds the listed outputs/materials. It does not add live crawling, consulting, independent migration validation or a promise that the workflow will save your team time. Basic graph checks, local tools and downloadable reports are available free elsewhere.
 
-Migration Gate 1.0.3 is licensed for one organization and up to five users, including internal/client-project use and sharing or rebranding generated reports. It does not permit redistributing, reselling, publicly hosting or offering the application as a service. See the [current listing](https://merithead.gumroad.com/l/migration-gate-agency) for exact delivery, limits and license terms.
+Migration Gate 1.0.4 is licensed for one organization and up to five users, including internal/client-project use and sharing or rebranding generated reports. It does not permit redistributing, reselling, publicly hosting or offering the application as a service. See the [current listing](https://merithead.gumroad.com/l/migration-gate-agency) for exact delivery, limits and license terms.
