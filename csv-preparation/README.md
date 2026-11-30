@@ -1,6 +1,6 @@
 # Prepare CSV inputs for Migration Gate
 
-For downloaded free checker and paid version 1.0.3. Updated November 30, 2026. The hosted Render checker was updated to the verified 1.0.3 application on November 30 at 11:04 UTC. The column aliases below are unchanged from 1.0.2.
+For the current free checker and paid version 1.0.5. Updated November 30, 2026. The hosted Render checker was deployed and verified at 1.0.5 on November 30. The column aliases below are unchanged from 1.0.2; historical test notes below identify the versions actually tested.
 
 Keep the original exports unchanged. Make a working copy with the columns below, using UTF-8 CSV or TSV and the header on the first row. This checklist helps you assess input compatibility before buying. The checker reviews supplied evidence; it does not fetch URLs or verify deployed redirects.
 
@@ -12,7 +12,16 @@ If reusing observed redirect rows, review their meaning first. Copy the source a
 
 ## WordPress Redirection exports
 
-Redirection's `status` column records active/disabled state; its `code` column contains the HTTP response code. Raw exports are not directly compatible, and the checker does not filter on the plugin's regex or activity flags. Follow the [Redirection preparation example](redirection/README.md) to retain suitable enabled literal URL rules and map `source,target,code` into `Source,Target,Status`. It includes original synthetic fixtures, exclusions and verified results, based on a pinned exporter source—not a running WordPress installation or customer test.
+Redirection's `status` column records active/disabled state; its `code` column contains the HTTP response code. Raw exports are not directly compatible. Version 1.0.5 refuses the entire map if a column named `regex` contains `1` (case-insensitive header matching; surrounding whitespace trimmed). This is not automatic pattern detection or filtering of disabled rules. Do not remove a flag column to bypass refusal. Follow the [Redirection preparation example](redirection/README.md) to retain suitable enabled literal URL rules and map `source,target,code` into `Source,Target,Status`. It includes original synthetic fixtures, exclusions and verified results, based on a pinned exporter source—not a running WordPress installation or customer test.
+
+## CMS site scope needs manual preparation
+
+A CSV column rename does not reproduce a CMS's routing rules. Two documented examples matter before using this checker:
+
+- **Magento / Adobe Commerce:** the [current source schema](https://github.com/magento/magento2/blob/1f0b6cf3a92fe353268fd345f88ed6353fce0aca/app/code/Magento/UrlRewrite/etc/db_schema.xml) makes `request_path` unique together with `store_id`, not by path alone. Reusing a path in different store views is therefore not automatically a conflict. Review each routing context separately and resolve its actual public URLs before preparing a map. The table also carries entity and generated-rewrite metadata that this checker does not model; a map review cannot certify a database import.
+- **Craft CMS / Retour:** [the official configuration guide](https://nystudio107.com/docs/retour/configuring.html) documents site scope, enabled state, exact/regex matching and site-relative destination resolution. For example, a path-only destination `/bar` on a site rooted at `https://example.com/en/` can resolve to `https://example.com/en/bar`. Do not assume a generic URL base reproduces that behavior. Select enabled literal rules, separate site contexts and prepare the actual resolved URLs; keep excluded rules for independent verification. The `regex=1` guard does not establish recognition of Retour's `regexmatch` format.
+
+These are source/documentation findings reviewed November 30, 2026, not running-CMS tests. Raw exports from these products have not been verified as directly compatible. Before buying for either workflow, try a small prepared subset in the free checker and verify the CMS's actual deployed behavior separately.
 
 ## 2. Destination crawl
 
