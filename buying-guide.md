@@ -43,3 +43,9 @@ Try the free checker with a small representative slice and follow the [CSV prepa
 Paying increases the limits and adds the listed outputs/materials. It does not add live crawling, consulting, independent migration validation or a promise that the workflow will save your team time. Basic graph checks, local tools and downloadable reports are available free elsewhere.
 
 Migration Gate is licensed for one organization and up to five users, including internal/client-project use and sharing or rebranding generated reports. It does not permit redistributing, reselling, publicly hosting or offering the application as a service. See the [current listing](https://merithead.gumroad.com/l/migration-gate-agency) for exact delivery, limits and license terms.
+
+## Purchase and invoice
+
+For a one-time purchase, [Gumroad does not require a buyer account](https://gumroad.com/help/article/191-a-guide-to-buying-on-gumroad). It emails the receipt and content link to the address used at checkout.
+
+After a paid purchase, click **Generate** on the receipt or **Generate invoice** in the download page’s **Receipt** section. Enter your name and business address, add company-specific details in **Additional notes**, and download the PDF. See [Gumroad’s invoice instructions](https://gumroad.com/help/article/194-i-need-an-invoice), checked on 1 December 2026.
