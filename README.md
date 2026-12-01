@@ -28,6 +28,8 @@ The downloaded checker processes files in the browser tab. Its application code 
 
 **Inspect the paid edition’s output before buying:** [read a synthetic exported report](https://migration-gate-free.onrender.com/report-preview/migration-gate-review.html) or [view the actual CSV/HTML files and reproduction notes](report-preview/). These historical 1.0.2 outputs use the public fixture below and contain one error and three warnings; they are AI-created examples, not customer results.
 
+**Current 1.0.6 export example:** [compare actual CSV/HTML detail on the same small fixture used with Clienvora](comparison-notes/2026-12-01-clienvora.md#follow-up-the-same-values-in-migration-gate-106). The tools use different input roles; this is a bounded synthetic comparison, not a superiority or buyer-validation claim.
+
 Load the three files in `examples/` into their matching inputs. This deliberately flawed fixture should produce **one error and three warnings**:
 
 | Code | What the supplied data shows |

@@ -1,0 +1,6 @@
+"Severity","Check","Source","Target","Evidence","Map record"
+"error","DESTINATION_NOT_200","","https://new.example.com/keep","Supplied crawl reports HTTP 404; this is not a live request.",""
+"warning","DESTINATION_INDEXABILITY","","https://new.example.com/keep","Review indexing evidence: Non-Indexable; noindex. May be intentional on staging.",""
+"warning","CANONICAL_DIFFERS","","https://new.example.com/keep","Supplied canonical points to https://new.example.com/elsewhere. Confirm intended production canonical.",""
+"warning","INVENTORY_UNMAPPED","https://old.example.com/lost","","Not in redirect map. Record whether it stays, redirects, or is intentionally retired.",""
+"info","STATUS_UNSPECIFIED","https://old.example.com/keep","https://new.example.com/keep","Redirect status was not supplied. Confirm the deployed HTTP status.","2"
