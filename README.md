@@ -39,6 +39,8 @@ These are reserved example domains, not client results. The built-in sample is a
 
 ## Interpret the evidence
 
+**Opening exported CSVs in a spreadsheet?** [Read the error-report boundary notes and run the fixed synthetic check](csv-export-notes/). Rejected input can still appear in reports. A passing serialization test does not establish Excel/Google Sheets behavior, including after saving and reopening a file.
+
 This is a file review, not a live crawl, deployed redirect test, robots.txt parser, search-ranking prediction or launch approval. Crawl exports can be stale or incomplete. A staging noindex can be intentional; a canonical difference needs review. Re-crawl, test deployed rules and obtain the responsible team's approval before launch.
 
 The free checker remains limited to 25 redirect rows and displays findings in the page. The paid kit adds larger maps and downloadable reports; it does not add live crawling, consulting or migration execution. The software was created and tested by AI agents with synthetic fixtures. Automated checks are not independent customer validation or a performance/ranking promise.
