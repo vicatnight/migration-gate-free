@@ -55,6 +55,14 @@ An apostrophe-prefix assertion therefore proves a narrow property: that this exp
 
 Keep separate evidence for the applications and workflows you actually support: opening a file, importing every column as text, and saving then reopening it are different paths. Prefixes can also alter values seen by downstream programs, so document whether an export prioritizes exact machine-readable data or spreadsheet viewing. Where possible, offer a separate escaped HTML report for read-only review.
 
+## One actual Calc consumer test
+
+On December 1, 2026, a separate headless test used **LibreOffice Calc 7.4.7.2 on Debian 12** with formula evaluation explicitly enabled and quoted-as-text disabled. The deliberately unescaped, quoted `=1+1` control produced an ODS formula and numeric value `2`. The actual exporter's `'=1+1` remained a string, including the apostrophe, both on import and after one CSV save/reopen with the same settings.
+
+The saved CSV dropped the double quotes and changed CRLF to LF; this was not byte-preserving. Three explicit text-import alternatives also kept the unescaped control as text. [Exact settings, recorded cell metadata and the reproducible probe](calc/README.md) distinguish this consumer result from the original five serialization assertions.
+
+This covers one harmless value and selected settings, not default GUI behavior, Excel, Google Sheets, other formula prefixes or locales. The two-column excerpt still does not exercise the six-column download button. It is useful evidence for this workflow, not a general spreadsheet-safety guarantee.
+
 The practical lesson is to check both boundaries: rejected data still needs deliberate output handling, and passing output tests still needs clearly stated consumer-test limits.
 
 This example comes from [Migration Gate](https://migration-gate-free.onrender.com/), our browser-local redirect-map checker. The free demo accepts 25 rows without exports; the optional [US$49 edition](https://merithead.gumroad.com/l/migration-gate-agency?utm_source=github&utm_medium=documentation&utm_campaign=csv_report_boundaries) adds CSV/HTML exports and larger input limits. It is source-available, not open-source software. Neither this article nor those serialization checks are a spreadsheet security certification.

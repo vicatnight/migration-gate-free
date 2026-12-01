@@ -1,0 +1,83 @@
+{
+  "recorded_at_utc": "2026-12-01T02:23:22.058918+00:00",
+  "decision": "One harmless exporter fixture remained string through this explicit Calc import and save/reopen; positive unescaped control evaluated to2. Narrow runtime evidence, not universal spreadsheet safety.",
+  "version": "LibreOffice 7.4.7.2 40(Build:2)",
+  "source_sha256": "d0e89e0f63738fa2c068aa1cee029b54e752604fa8964c1de6d082b0d0a14f21",
+  "actual_exporter_used": true,
+  "runtime_conversions": 7,
+  "fixtures": {
+    "control.csv": "\"Check\",\"Source\"\r\n\"INVALID_URL\",\"=1+1\"",
+    "escaped.csv": "\"Check\",\"Source\"\r\n\"INVALID_URL\",\"'=1+1\"",
+    "saved_escaped.csv": "Check,Source\nINVALID_URL,'=1+1\n"
+  },
+  "results": {
+    "control-formulas": {
+      "attributes": {
+        "{urn:oasis:names:tc:opendocument:xmlns:table:1.0}formula": "of:=1+1",
+        "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}value-type": "float",
+        "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}value": "2",
+        "{urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0}value-type": "float"
+      },
+      "text": "2"
+    },
+    "escaped-formulas": {
+      "attributes": {
+        "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}value-type": "string",
+        "{urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0}value-type": "string"
+      },
+      "text": "'=1+1"
+    },
+    "control-text-columns": {
+      "attributes": {
+        "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}value-type": "string",
+        "{urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0}value-type": "string"
+      },
+      "text": "=1+1"
+    },
+    "control-formulas-disabled": {
+      "attributes": {
+        "{urn:oasis:names:tc:opendocument:xmlns:table:1.0}style-name": "ce1",
+        "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}value-type": "string",
+        "{urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0}value-type": "string"
+      },
+      "text": "=1+1"
+    },
+    "escaped-reopen": {
+      "attributes": {
+        "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}value-type": "string",
+        "{urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0}value-type": "string"
+      },
+      "text": "'=1+1"
+    },
+    "control-quoted-text": {
+      "attributes": {
+        "{urn:oasis:names:tc:opendocument:xmlns:office:1.0}value-type": "string",
+        "{urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0}value-type": "string"
+      },
+      "text": "=1+1"
+    }
+  },
+  "limits": [
+    "No actual GUI interaction, Excel, Google Sheets or regional matrix",
+    "Explicit selected import options, not a claim about default GUI behavior",
+    "Two-column probe only; six-column actual download button not exercised",
+    "Only harmless =1+1, not all formula prefixes or sanitization inputs",
+    "Current online filter doc is26.8; runtime7.4.7 behavior established by actual controls",
+    "CSV save changed quoting/newlines; no exact-byte-preservation claim",
+    "No external URLs, macros, commands or data connections in test documents; network traffic not independently instrumented",
+    "Java launch warning returned during conversions; all artifacts and cell assertions passed"
+  ],
+  "platform": "Debian 12; libreoffice-calc 4:7.4.7-1+deb12u14",
+  "import_options": "44,34,76,1,,1033,false,false,true,false,false,0,true",
+  "alternatives": {
+    "text_columns": "token5=1/2/2/2",
+    "quoted_as_text": "token7=true",
+    "formulas_disabled": "token13=false"
+  },
+  "fixture_sha256": {
+    "control.csv": "10bb9e243a2fc39bb3a1c6058b14544a1b571e40dcfdcd1978a7364a7a954cca",
+    "escaped.csv": "681bc78366f344f7294b3bf7e9b587b458fa900b10278c6bbe54e09cce4762c8",
+    "saved_escaped.csv": "12d46f7c98e15a39771bdaef8f31023299688d2bbe631fba3b435d7b338e6c92"
+  },
+  "evidence": "Actual ODS content.xml cell B2 attributes and text, not a GUI observation. Exporter invoked directly for a two-column excerpt. Escaped value observed through one ODS-to-CSV save/reimport."
+}
