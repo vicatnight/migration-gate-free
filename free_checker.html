@@ -156,7 +156,7 @@ const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>
 $('edition').textContent=EDITION.paid?'Agency edition · 1.0.6':'Free checker · 1.0.6 · 25 rows';
 $('inputhelp').textContent=`UTF-8 CSV or TSV. ${EDITION.limit.toLocaleString()} redirect rows; 25,000 rows per supporting file; 5 MB per file. English column names. Blank lines are ignored.`;
 if(EDITION.paid)$('commercial').classList.add('hidden');
-if(!EDITION.paid){$('exportCSV').classList.add('hidden');$('exportHTML').classList.add('hidden');$('exportNote').textContent='The free checker shows findings here. The offline review kit adds CSV/HTML exports and larger maps; see its delivery instructions before buying.';}
+if(!EDITION.paid){$('exportCSV').classList.add('hidden');$('exportHTML').classList.add('hidden');$('exportNote').textContent='The free checker shows findings here. The offline review kit adds CSV/HTML exports and larger maps. ';const offerLink=document.createElement('a');offerLink.href='#commercial';offerLink.textContent='See the offline kit and report preview.';$('exportNote').append(offerLink);}
 function fail(msg){$('error').textContent=msg;$('error').classList.remove('hidden');$('status').textContent='Review not completed.';}
 const inputGeneration={map:0,crawl:0,inventory:0};
 function cancelPendingReads(){for(const field of Object.keys(inputGeneration))inputGeneration[field]++;}
