@@ -19,6 +19,15 @@ Before paying for Migration Gate, identify the files you have and the question y
 
 The comparison covers these specific tasks and versions. It does not establish market-wide uniqueness, comparative speed, customer adoption or willingness to pay. MIT tools permit uses that Migration Gate's software license does not; review the relevant license if redistribution or hosting matters to your project.
 
+## Planning documents and workbooks
+
+Primary product pages checked on 1 December 2026 also describe alternatives for organizing a migration, beyond checking redirect graphs:
+
+- [CoreCodify's Website Migration SEO Kit](https://corecodify.com/products/website-migration-seo-kit) advertises a **US$29** Gumroad download: a 29-page guide, seven-tab tracker, migration plan/statement of work and report templates. The publisher describes duplicate/chain/loop checks, a launch checklist, monitoring and a go/no-go dashboard, with own/client-project use and no source-file redistribution. We have not bought or tested the package; these are advertised features and price, not verified correctness, customer adoption or checkout results.
+- [Optimization Theory's SEO Migration Checklist](https://optimizationtheory.com/download-view/seo-migration-checklist/) advertises a **free, no-email workbook download** with 47 tasks and a worked example reporting 18 checks against a live site on 20 November 2026. Its documented automated workflow uses Claude and a DataForSEO connector/API account, with usage costs to estimate before pulling data. A free template does not mean that automated data collection is free or offline. We read the page but did not download the workbook, connect accounts, rerun its example or verify its calculations.
+
+Check these options if planning, sign-off and reporting materials are your main need. Those materials alone do not establish that Migration Gate's US$49 package is a better fit. Our package's file-processing limits, outputs and license are described below; time savings and value for your team remain to be established through your own evaluation.
+
 ## Lee Foot validator source and license
 
 On 30 November 2026 we inspected the [Streamlit implementation](https://github.com/searchsolved/search-solved-public-seo/blob/591fa023a6c5b5cea2f08ed128536cb9710d1832/technical-seo/redirect-validator/redirect_validator.py) and [CLI implementation](https://github.com/searchsolved/search-solved-public-seo/blob/591fa023a6c5b5cea2f08ed128536cb9710d1832/technical-seo/redirect-validator/redirect_validator_cli.py) at the linked commit. This is a source-level scope distinction, not an executed comparison or evidence that one tool is more accurate.
