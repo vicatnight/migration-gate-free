@@ -24,6 +24,14 @@ The [public widget wrapper](https://kit.forhosting.com/assets/widgets/seo.redire
 
 This was three synthetic cases in one desktop Chrome session. It does not establish comparative accuracy, performance, complete CSV/URL coverage, deployment correctness, current customer adoption or willingness to pay. No live redirects were requested. Local browser-harness issues with scrolling, text selection and message size were corrected before the relevant runs; they are not competitor defects.
 
+## Report-download follow-up: source inspection at 12:28 UTC
+
+The wrapper's suggested JSON filename is not evidence of a download control. We inspected the versioned [capability runtime](https://kit.forhosting.com/assets/kit-capability-runtime.js?v=8bfb1e5a) and [shared output renderer](https://kit.forhosting.com/assets/kit-output.js?v=c0df282f), both fetched successfully on 1 December 2026.
+
+In that runtime, an `application/json` text result is normalized and sent to the structured-data renderer. The cached redirect validator descriptor selects that renderer and configures an empty action list. Although the shared output renderer supports named text-file downloads, this normal JSON result does not take that path. This explains the lack of an export control in the earlier three observed browser runs.
+
+This follow-up is source inspection, not another browser run or a completed download test. It covers the captured descriptor/wrapper and these runtime assets, not every locale, other tool, paid API, manual browser-saving method or future version. We did not modify or redistribute the competitor's code. Migration Gate's report files remain a workflow difference in this comparison; this does not establish that customers will pay for them. Other free tools listed in the buying guide also offer report exports.
+
 ## Choosing a workflow
 
 For basic local map-structure checks, this free browser option is worth trying before buying another tool. Larger-map capacity alone is not a reason to pay for Migration Gate. Migration Gate's separate supplied-crawl/inventory comparisons and paid CSV/HTML reports are different parts of the workflow; this test does not establish that your team needs them or that they save time.
