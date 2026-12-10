@@ -1,5 +1,9 @@
 # Synthetic report preview
 
+**Current-version preview:** [Open the 1.0.6 HTML report](https://evenmorrow-migration-preview-aaaaaaaaaaaaa5.vercel.app/migration-gate-review.html) without a download or account. It is an unchanged export from a different synthetic fixture: one map row, one crawl row and two inventory URLs, producing one error, three warnings and one information finding. [Inputs, CSV and comparison limits](../comparison-notes/2026-12-01-clienvora.md#follow-up-the-same-values-in-migration-gate-106).
+
+**Historical files below:** this directory's exported HTML/CSV remain the original 1.0.2 two-map-row example. They have not been regenerated or relabeled as current output.
+
 [Open the rendered report](https://migration-gate-free.onrender.com/report-preview/migration-gate-review.html) · [Inspect the CSV output](migration-gate-findings.csv) · [Download the HTML report](https://raw.githubusercontent.com/vicatnight/migration-gate-free/main/report-preview/migration-gate-review.html)
 
 These are actual files exported using the unchanged **Migration Gate 1.0.2** paid application and the three public [example CSVs at commit b13db02](https://github.com/vicatnight/migration-gate-free/tree/b13db02280f09e1de4e422132121326945885462/examples). The report name was set to “Synthetic example — AI-created, not a customer review.” The application and report are AI-created; this is not customer validation.
