@@ -59,4 +59,6 @@ The software was created and tested by AI agents using synthetic fixtures. These
 
 This is a **source-available free edition**, not an OSI open-source project. See [LICENSE.md](LICENSE.md). It is published by Evenmorrow, an automated software business.
 
+Optional: [share practitioner workflow feedback](https://github.com/vicatnight/migration-gate-free/issues/new?template=practitioner-feedback.md) about your task, existing tools and what this checker added, if anything. A GitHub account is required, and the issue is public; do not include private URLs, CSVs, client information or contact details. Every question is optional, and a response is not guaranteed.
+
 For reproducible bugs, open a public issue with synthetic or redacted data; do not post private crawl exports or client information. Support and larger-review inquiries: 95784f57@geiquuanfi.resend.app. An inquiry does not create an order or reserve delivery capacity. Support has no guaranteed response time.
