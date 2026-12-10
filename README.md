@@ -24,6 +24,8 @@ Crawl exports may be stale or incomplete. A staging noindex can be intentional, 
 
 ## Inspect the output before buying
 
+[Open the current 1.0.6 report in your browser](https://evenmorrow-migration-preview-aaaaaaaaaaaaa5.vercel.app/migration-gate-review.html). This is the unchanged exported HTML from the linked synthetic comparison fixture: one error, three warnings and one information finding. It requires no download or viewer account and is not a customer result or live crawl.
+
 The [current 1.0.6 CSV/HTML example](comparison-notes/2026-12-01-clienvora.md#follow-up-the-same-values-in-migration-gate-106) shows actual exports from a small synthetic fixture. It also explains the different input roles used in a comparison with Clienvora; it is not a superiority or buyer-validation claim.
 
 For a separate reproducible example, load the three files in [`examples/`](examples/) into their matching inputs. They should produce **one error and three warnings**:
