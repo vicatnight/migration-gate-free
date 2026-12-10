@@ -1,0 +1,5 @@
+Source,Target,Status
+https://example.com/a,https://example.com/b,301
+https://example.com/b,https://example.com/c,301
+https://example.com/c,ftp://example.com/rejected,301
+https://example.com/c,https://example.com/d,301

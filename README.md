@@ -16,6 +16,8 @@ To work locally, [download this repository as a ZIP](https://github.com/vicatnig
 
 Checks include redirect loops, chains, conflicting targets, supplied destination status/indexability/canonical evidence, and inventory URLs missing from the map. A rejected target blocks dependent paths rather than producing misleading terminal-target advice.
 
+**Mixed valid and rejected targets:** a source with both a valid HTTP(S) target and a rejected target stays blocked; the valid row does not override the rejection. In the [four-row example and seven reproducible controls](examples/mixed-targets/), a rejected FTP target at `/c` produces `INVALID_URL`, while `/c` and upstream paths receive `INVALID_OUTGOING_PATH` with no terminal destination. Reordering the rows preserves that policy. This is static input analysis, not a prediction of server rule precedence.
+
 Crawl exports may be stale or incomplete. A staging noindex can be intentional, and a canonical difference needs review. This is not a live crawl, robots.txt parser, search-ranking prediction or launch approval. Re-crawl, test deployed rules and obtain the responsible team's approval before launch.
 
 **Prepare plugin exports carefully:** [WordPress Redirection CSV preparation](csv-preparation/redirection/README.md) explains its activity-status column and excluded rules. Explicit `regex=1` rows cause the entire map to be refused. Do not delete the flag column to bypass that check; keep excluded rules for separate verification. The checker is not a native plugin importer or general regex detector.

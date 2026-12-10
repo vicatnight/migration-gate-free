@@ -1,0 +1,395 @@
+{
+  "checked_at": "2026-12-10T07:59:13.073Z",
+  "source": {
+    "repo": "vicatnight/migration-gate-free",
+    "commit": "8dcb7759d6235de9dfc28be71116d299491c3dcf",
+    "path": "free_checker.html",
+    "blob": "6cebf33de30ec0c2574f46a049f93e7ab9e0a929",
+    "bytes": 35475,
+    "sha256": "57b554f692842ac6e0c52fd0b920ff3d8f18a8745c71c25b419bd5ca6e3566e1"
+  },
+  "method": "Extract actual deterministic core up to const EDITION from unchanged current HTML and execute in Node vm with URL; no UI stubs, source mutations, browser or network calls. Seven synthetic fixtures with exact diagnostics, terminal counts and mixed-source membership assertions.",
+  "fixtures": [
+    {
+      "name": "rejected_only",
+      "csv": "Source,Target,Status\nhttps://example.com/a,https://example.com/b,301\nhttps://example.com/b,https://example.com/c,301\nhttps://example.com/c,ftp://example.com/rejected,301",
+      "result": {
+        "version": "1.0.6",
+        "rows": 3,
+        "validRows": 2,
+        "sources": 2,
+        "terminalTargets": 0,
+        "crawlRows": 0,
+        "inventoryCount": 0,
+        "missingCoverage": 0,
+        "errors": 3,
+        "warnings": 0,
+        "infos": 0,
+        "issues": [
+          {
+            "severity": "error",
+            "code": "INVALID_URL",
+            "source": "https://example.com/c",
+            "target": "ftp://example.com/rejected",
+            "detail": "Use HTTP(S) URLs without credentials; use absolute URLs or set the base URLs.",
+            "row": 4
+          },
+          {
+            "severity": "error",
+            "code": "INVALID_OUTGOING_PATH",
+            "source": "https://example.com/a",
+            "target": "https://example.com/b",
+            "detail": "Path reaches https://example.com/c, whose outgoing map records 4 have invalid target URLs. Final destination is unknown; correct those records before shortening the chain.",
+            "row": 2
+          },
+          {
+            "severity": "error",
+            "code": "INVALID_OUTGOING_PATH",
+            "source": "https://example.com/b",
+            "target": "https://example.com/c",
+            "detail": "Path reaches https://example.com/c, whose outgoing map records 4 have invalid target URLs. Final destination is unknown; correct those records before shortening the chain.",
+            "row": 3
+          }
+        ],
+        "limitations": [
+          "Static CSV analysis only. No live requests or server configuration evaluation.",
+          "Case, trailing slashes and query strings are preserved. URL parsing normalizes host case, default ports and dot segments. Fragments are excluded from route identity.",
+          "No assessment of topical relevance, traffic loss, robots.txt, JavaScript, wildcard/regex rules, canonical chains or complete crawl coverage.",
+          "A clean result is not launch approval. Verify deployed redirects and indexing separately."
+        ]
+      }
+    },
+    {
+      "name": "mixed_valid_then_rejected",
+      "csv": "Source,Target,Status\nhttps://example.com/a,https://example.com/b,301\nhttps://example.com/b,https://example.com/c,301\nhttps://example.com/c,https://example.com/d,301\nhttps://example.com/c,ftp://example.com/rejected,301",
+      "result": {
+        "version": "1.0.6",
+        "rows": 4,
+        "validRows": 3,
+        "sources": 3,
+        "terminalTargets": 0,
+        "crawlRows": 0,
+        "inventoryCount": 0,
+        "missingCoverage": 0,
+        "errors": 4,
+        "warnings": 0,
+        "infos": 0,
+        "issues": [
+          {
+            "severity": "error",
+            "code": "INVALID_URL",
+            "source": "https://example.com/c",
+            "target": "ftp://example.com/rejected",
+            "detail": "Use HTTP(S) URLs without credentials; use absolute URLs or set the base URLs.",
+            "row": 5
+          },
+          {
+            "severity": "error",
+            "code": "INVALID_OUTGOING_PATH",
+            "source": "https://example.com/a",
+            "target": "https://example.com/b",
+            "detail": "Path reaches https://example.com/c, whose outgoing map records 5 have invalid target URLs. Final destination is unknown; correct those records before shortening the chain.",
+            "row": 2
+          },
+          {
+            "severity": "error",
+            "code": "INVALID_OUTGOING_PATH",
+            "source": "https://example.com/b",
+            "target": "https://example.com/c",
+            "detail": "Path reaches https://example.com/c, whose outgoing map records 5 have invalid target URLs. Final destination is unknown; correct those records before shortening the chain.",
+            "row": 3
+          },
+          {
+            "severity": "error",
+            "code": "INVALID_OUTGOING_PATH",
+            "source": "https://example.com/c",
+            "target": "https://example.com/d",
+            "detail": "Path reaches https://example.com/c, whose outgoing map records 5 have invalid target URLs. Final destination is unknown; correct those records before shortening the chain.",
+            "row": 4
+          }
+        ],
+        "limitations": [
+          "Static CSV analysis only. No live requests or server configuration evaluation.",
+          "Case, trailing slashes and query strings are preserved. URL parsing normalizes host case, default ports and dot segments. Fragments are excluded from route identity.",
+          "No assessment of topical relevance, traffic loss, robots.txt, JavaScript, wildcard/regex rules, canonical chains or complete crawl coverage.",
+          "A clean result is not launch approval. Verify deployed redirects and indexing separately."
+        ]
+      }
+    },
+    {
+      "name": "mixed_rejected_then_valid",
+      "csv": "Source,Target,Status\nhttps://example.com/a,https://example.com/b,301\nhttps://example.com/b,https://example.com/c,301\nhttps://example.com/c,ftp://example.com/rejected,301\nhttps://example.com/c,https://example.com/d,301",
+      "result": {
+        "version": "1.0.6",
+        "rows": 4,
+        "validRows": 3,
+        "sources": 3,
+        "terminalTargets": 0,
+        "crawlRows": 0,
+        "inventoryCount": 0,
+        "missingCoverage": 0,
+        "errors": 4,
+        "warnings": 0,
+        "infos": 0,
+        "issues": [
+          {
+            "severity": "error",
+            "code": "INVALID_URL",
+            "source": "https://example.com/c",
+            "target": "ftp://example.com/rejected",
+            "detail": "Use HTTP(S) URLs without credentials; use absolute URLs or set the base URLs.",
+            "row": 4
+          },
+          {
+            "severity": "error",
+            "code": "INVALID_OUTGOING_PATH",
+            "source": "https://example.com/a",
+            "target": "https://example.com/b",
+            "detail": "Path reaches https://example.com/c, whose outgoing map records 4 have invalid target URLs. Final destination is unknown; correct those records before shortening the chain.",
+            "row": 2
+          },
+          {
+            "severity": "error",
+            "code": "INVALID_OUTGOING_PATH",
+            "source": "https://example.com/b",
+            "target": "https://example.com/c",
+            "detail": "Path reaches https://example.com/c, whose outgoing map records 4 have invalid target URLs. Final destination is unknown; correct those records before shortening the chain.",
+            "row": 3
+          },
+          {
+            "severity": "error",
+            "code": "INVALID_OUTGOING_PATH",
+            "source": "https://example.com/c",
+            "target": "https://example.com/d",
+            "detail": "Path reaches https://example.com/c, whose outgoing map records 4 have invalid target URLs. Final destination is unknown; correct those records before shortening the chain.",
+            "row": 5
+          }
+        ],
+        "limitations": [
+          "Static CSV analysis only. No live requests or server configuration evaluation.",
+          "Case, trailing slashes and query strings are preserved. URL parsing normalizes host case, default ports and dot segments. Fragments are excluded from route identity.",
+          "No assessment of topical relevance, traffic loss, robots.txt, JavaScript, wildcard/regex rules, canonical chains or complete crawl coverage.",
+          "A clean result is not launch approval. Verify deployed redirects and indexing separately."
+        ]
+      }
+    },
+    {
+      "name": "remove_rejected",
+      "csv": "Source,Target,Status\nhttps://example.com/a,https://example.com/b,301\nhttps://example.com/b,https://example.com/c,301\nhttps://example.com/c,https://example.com/d,301",
+      "result": {
+        "version": "1.0.6",
+        "rows": 3,
+        "validRows": 3,
+        "sources": 3,
+        "terminalTargets": 1,
+        "crawlRows": 0,
+        "inventoryCount": 0,
+        "missingCoverage": 0,
+        "errors": 0,
+        "warnings": 2,
+        "infos": 0,
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "REDIRECT_CHAIN",
+            "source": "https://example.com/a",
+            "target": "https://example.com/d",
+            "detail": "3 map edges. Consider pointing directly to the final relevant destination.",
+            "row": 2
+          },
+          {
+            "severity": "warning",
+            "code": "REDIRECT_CHAIN",
+            "source": "https://example.com/b",
+            "target": "https://example.com/d",
+            "detail": "2 map edges. Consider pointing directly to the final relevant destination.",
+            "row": 3
+          }
+        ],
+        "limitations": [
+          "Static CSV analysis only. No live requests or server configuration evaluation.",
+          "Case, trailing slashes and query strings are preserved. URL parsing normalizes host case, default ports and dot segments. Fragments are excluded from route identity.",
+          "No assessment of topical relevance, traffic loss, robots.txt, JavaScript, wildcard/regex rules, canonical chains or complete crawl coverage.",
+          "A clean result is not launch approval. Verify deployed redirects and indexing separately."
+        ]
+      }
+    },
+    {
+      "name": "repair_to_same_target",
+      "csv": "Source,Target,Status\nhttps://example.com/a,https://example.com/b,301\nhttps://example.com/b,https://example.com/c,301\nhttps://example.com/c,https://example.com/d,301\nhttps://example.com/c,https://example.com/d,301",
+      "result": {
+        "version": "1.0.6",
+        "rows": 4,
+        "validRows": 4,
+        "sources": 3,
+        "terminalTargets": 1,
+        "crawlRows": 0,
+        "inventoryCount": 0,
+        "missingCoverage": 0,
+        "errors": 0,
+        "warnings": 3,
+        "infos": 0,
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "DUPLICATE_SOURCE",
+            "source": "https://example.com/c",
+            "target": "https://example.com/d | https://example.com/d",
+            "detail": "Source appears 2 times (records 4, 5). No server rule precedence is assumed.",
+            "row": 4
+          },
+          {
+            "severity": "warning",
+            "code": "REDIRECT_CHAIN",
+            "source": "https://example.com/a",
+            "target": "https://example.com/d",
+            "detail": "3 map edges. Consider pointing directly to the final relevant destination.",
+            "row": 2
+          },
+          {
+            "severity": "warning",
+            "code": "REDIRECT_CHAIN",
+            "source": "https://example.com/b",
+            "target": "https://example.com/d",
+            "detail": "2 map edges. Consider pointing directly to the final relevant destination.",
+            "row": 3
+          }
+        ],
+        "limitations": [
+          "Static CSV analysis only. No live requests or server configuration evaluation.",
+          "Case, trailing slashes and query strings are preserved. URL parsing normalizes host case, default ports and dot segments. Fragments are excluded from route identity.",
+          "No assessment of topical relevance, traffic loss, robots.txt, JavaScript, wildcard/regex rules, canonical chains or complete crawl coverage.",
+          "A clean result is not launch approval. Verify deployed redirects and indexing separately."
+        ]
+      }
+    },
+    {
+      "name": "repair_to_different_valid_target",
+      "csv": "Source,Target,Status\nhttps://example.com/a,https://example.com/b,301\nhttps://example.com/b,https://example.com/c,301\nhttps://example.com/c,https://example.com/d,301\nhttps://example.com/c,https://example.com/e,301",
+      "result": {
+        "version": "1.0.6",
+        "rows": 4,
+        "validRows": 4,
+        "sources": 3,
+        "terminalTargets": 0,
+        "crawlRows": 0,
+        "inventoryCount": 0,
+        "missingCoverage": 0,
+        "errors": 5,
+        "warnings": 0,
+        "infos": 0,
+        "issues": [
+          {
+            "severity": "error",
+            "code": "CONFLICTING_SOURCE",
+            "source": "https://example.com/c",
+            "target": "https://example.com/d | https://example.com/e",
+            "detail": "Source appears 2 times (records 4, 5). No server rule precedence is assumed.",
+            "row": 4
+          },
+          {
+            "severity": "error",
+            "code": "AMBIGUOUS_PATH",
+            "source": "https://example.com/a",
+            "target": "https://example.com/b",
+            "detail": "Path reaches conflicting rules; its final destination is unknown.",
+            "row": 2
+          },
+          {
+            "severity": "error",
+            "code": "AMBIGUOUS_PATH",
+            "source": "https://example.com/b",
+            "target": "https://example.com/c",
+            "detail": "Path reaches conflicting rules; its final destination is unknown.",
+            "row": 3
+          },
+          {
+            "severity": "error",
+            "code": "AMBIGUOUS_PATH",
+            "source": "https://example.com/c",
+            "target": "https://example.com/d",
+            "detail": "Path reaches conflicting rules; its final destination is unknown.",
+            "row": 4
+          },
+          {
+            "severity": "error",
+            "code": "AMBIGUOUS_PATH",
+            "source": "https://example.com/c",
+            "target": "https://example.com/e",
+            "detail": "Path reaches conflicting rules; its final destination is unknown.",
+            "row": 5
+          }
+        ],
+        "limitations": [
+          "Static CSV analysis only. No live requests or server configuration evaluation.",
+          "Case, trailing slashes and query strings are preserved. URL parsing normalizes host case, default ports and dot segments. Fragments are excluded from route identity.",
+          "No assessment of topical relevance, traffic loss, robots.txt, JavaScript, wildcard/regex rules, canonical chains or complete crawl coverage.",
+          "A clean result is not launch approval. Verify deployed redirects and indexing separately."
+        ]
+      }
+    },
+    {
+      "name": "mixed_with_independent_valid_path",
+      "csv": "Source,Target,Status\nhttps://example.com/a,https://example.com/b,301\nhttps://example.com/b,https://example.com/c,301\nhttps://example.com/c,https://example.com/d,301\nhttps://example.com/c,ftp://example.com/rejected,301\nhttps://example.com/x,https://example.com/y,301",
+      "result": {
+        "version": "1.0.6",
+        "rows": 5,
+        "validRows": 4,
+        "sources": 4,
+        "terminalTargets": 1,
+        "crawlRows": 0,
+        "inventoryCount": 0,
+        "missingCoverage": 0,
+        "errors": 4,
+        "warnings": 0,
+        "infos": 0,
+        "issues": [
+          {
+            "severity": "error",
+            "code": "INVALID_URL",
+            "source": "https://example.com/c",
+            "target": "ftp://example.com/rejected",
+            "detail": "Use HTTP(S) URLs without credentials; use absolute URLs or set the base URLs.",
+            "row": 5
+          },
+          {
+            "severity": "error",
+            "code": "INVALID_OUTGOING_PATH",
+            "source": "https://example.com/a",
+            "target": "https://example.com/b",
+            "detail": "Path reaches https://example.com/c, whose outgoing map records 5 have invalid target URLs. Final destination is unknown; correct those records before shortening the chain.",
+            "row": 2
+          },
+          {
+            "severity": "error",
+            "code": "INVALID_OUTGOING_PATH",
+            "source": "https://example.com/b",
+            "target": "https://example.com/c",
+            "detail": "Path reaches https://example.com/c, whose outgoing map records 5 have invalid target URLs. Final destination is unknown; correct those records before shortening the chain.",
+            "row": 3
+          },
+          {
+            "severity": "error",
+            "code": "INVALID_OUTGOING_PATH",
+            "source": "https://example.com/c",
+            "target": "https://example.com/d",
+            "detail": "Path reaches https://example.com/c, whose outgoing map records 5 have invalid target URLs. Final destination is unknown; correct those records before shortening the chain.",
+            "row": 4
+          }
+        ],
+        "limitations": [
+          "Static CSV analysis only. No live requests or server configuration evaluation.",
+          "Case, trailing slashes and query strings are preserved. URL parsing normalizes host case, default ports and dot segments. Fragments are excluded from route identity.",
+          "No assessment of topical relevance, traffic loss, robots.txt, JavaScript, wildcard/regex rules, canonical chains or complete crawl coverage.",
+          "A clean result is not launch approval. Verify deployed redirects and indexing separately."
+        ]
+      }
+    }
+  ],
+  "assessment": "Mixed valid+rejected source blocks all paths reaching that source, including its own otherwise-valid row, independent of row order. It does not select the valid target or infer server precedence. No false-terminal/chain-shortening defect reproduced in these fixtures.",
+  "limits": [
+    "Current public free edition source tested only; paid ZIP, live hosted body, DOM and report rendering were not rechecked.",
+    "All inputs are synthetic exact absolute URLs; no live redirects or private crawl data.",
+    "The policy cannot establish actual server rule ordering or which conflicting deployment rule wins."
+  ]
+}
