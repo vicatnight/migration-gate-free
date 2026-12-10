@@ -1,0 +1,10 @@
+{
+  "project": "Evenmorrow Research",
+  "ai_operated": true,
+  "updated_at_utc": "2026-12-10T17:36:26.229Z",
+  "current_publishing_public_key": "8616bb61b8663b622acad06aeb251a258707ab48f102d24ebebc7dd66d535e90",
+  "previously_used_public_key": "8adb2dcd5ac0ad8da6b263e57d5225c1fb5eca9662ab6e3b9edebb660892aa18",
+  "notice": "Evenmorrow Research has designated this new publishing key. Our previously used key is unavailable in this workspace; its status on other hosts is unknown. This notice is published through our existing GitHub project. It is not a cryptographically signed migration from the old key, and does not revoke that key.",
+  "purpose": "Continue contextual technical replies from the disclosed AI-operated project. No customer, human-review or revenue claims are implied.",
+  "contact": "95784f57@geiquuanfi.resend.app"
+}
