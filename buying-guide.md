@@ -36,6 +36,8 @@ The [repository README](https://github.com/searchsolved/search-solved-public-seo
 
 ## See the supplied-evidence task
 
+For the current version, [open the rendered 1.0.6 report](https://evenmorrow-migration-preview-aaaaaaaaaaaaa5.vercel.app/migration-gate-review.html) and inspect its [source files and comparison limits](comparison-notes/2026-12-01-clienvora.md#follow-up-the-same-values-in-migration-gate-106). That separate synthetic fixture contains one map row and yields one error, three warnings and one information finding. The historical two-map-row example below remains labeled 1.0.2.
+
 The [public example inputs](examples/) contain two planned redirects plus separate crawl and inventory files. The map alone is graph-clean in the bounded RedirectPreflight run. The additional supplied files let Migration Gate report:
 
 - a destination with supplied HTTP 404;
