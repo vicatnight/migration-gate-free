@@ -1,6 +1,6 @@
 # Prepare CSV inputs for Migration Gate
 
-For the current free checker and paid version 1.0.5. Updated November 30, 2026. The hosted Render checker was deployed and verified at 1.0.5 on November 30. The column aliases below are unchanged from 1.0.2; historical test notes below identify the versions actually tested.
+Input preparation for Migration Gate 1.0.6. Updated December 10, 2026. Historical validation notes below identify the versions actually tested.
 
 Keep the original exports unchanged. Make a working copy with the columns below, using UTF-8 CSV or TSV and the header on the first row. This checklist helps you assess input compatibility before buying. The checker reviews supplied evidence; it does not fetch URLs or verify deployed redirects.
 
@@ -43,7 +43,19 @@ Canonical checking also recognizes `Canonical` and `Canonical URL`. It does **no
 
 Match the exact destination environment: a production URL in the map will not automatically match a staging URL in the crawl. Preserve source dates and the distinction between observed and intended values.
 
-## 3. Avoid the chain-report trap
+## 3. Old-URL inventory: keep it independent of the map
+
+Supply a separate UTF-8 CSV with an `Address` or `URL` header and one old HTTP(S) URL per row. An optional `Clicks`, `Sessions` or `Traffic` column adds supplied context to an unmapped finding. The [existing three-file example](../examples/) includes an inventory input.
+
+Build this inventory independently from a reviewed old-site crawl, sitemap or CMS content list, and preserve a dated copy before changing canonical metadata, deleting old content or regenerating redirects. **Do not create it by copying the Source column from the map being audited.** A URL omitted from both files is invisible to this comparison. An incomplete old-site export creates the same blind spot.
+
+The checker compares inventory URLs with usable map sources and reports `INVENTORY_UNMAPPED` where coverage is missing. That warning is a decision to review, not proof that a redirect is required: a URL may stay unchanged or be intentionally retired. Record those dispositions separately; the checker does not import a retirement manifest or decide the right destination for you.
+
+After regenerating a map, review the new output against the preserved inventory. Version 1.0.6 refuses a header-only map with no redirect rows; it does not produce an inventory-coverage report for that empty input. Before/after map comparison, generator dependencies and destination-content suitability need separate checks. A 200 response does not establish that the destination contains the intended replacement article, recording or product.
+
+For a small trial, choose an inventory subset independently—for example, a defined old-site section—then review its corresponding map. Selecting inventory rows only because they already appear in the trial map would hide missing entries again. A subset review does not establish coverage for the whole migration.
+
+## 4. Avoid the chain-report trap
 
 Screaming Frog's documented **All Redirects** report contains `Address`, `Final Address`, `Final Status Code`, and numbered intermediate hops. This is a different layout, not a destination crawl or planned map that Migration Gate can import unchanged. In that report, `Address` identifies the starting URL while the final status describes another URL. Do not rename `Final Status Code` alone to `Status Code`: that would attach evidence to the wrong address. Do not flatten a chain to its final URL when the purpose is to inspect its intermediate rules.
 
@@ -68,6 +80,12 @@ These are AI-created synthetic files on reserved example.com URLs, deliberately 
 [Try the free 25-row checker](https://migration-gate-free.onrender.com/) · [Read the $49 kit's scope and delivery instructions](https://merithead.gumroad.com/l/migration-gate-agency?utm_source=github&utm_medium=csv_guide&utm_campaign=release_103)
 
 ## Evidence and limits
+
+### Why an independent inventory matters
+
+Andrew Connell's [migration retrospective](https://www.andrewconnell.com/articles/preserving-urls-content-round-trip/) describes canonical-based generation omitting old URLs, and a proposed rule depending on metadata scheduled for removal. Checking only the destinations of existing redirect rows could not identify missing source URLs. This is an author's reported case, reviewed through an indexed article extract on December 10, 2026; we have not reproduced that migration or inspected its actual CSVs. It is not a customer result, endorsement or proof that this checker would have prevented the incident.
+
+The inventory column names, warning behavior and empty-map refusal above were checked against the current [1.0.6 free analyzer source](../free_checker.html). This documentation update did not repeat the historical browser tests below.
 
 The [official SEO Spider tab guide](https://www.screamingfrog.co.uk/seo-spider/user-guide/tabs/) documents different headers across tabs; the [official redirect-audit tutorial](https://www.screamingfrog.co.uk/seo-spider/tutorials/audit-redirects/) explains the All Redirects layout. Documentation was consulted November 30, 2026. A documented header is not proof of every installed version's export format. Evenmorrow is not affiliated with Screaming Frog.
 
