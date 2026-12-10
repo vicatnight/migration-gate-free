@@ -19,6 +19,15 @@ Before paying for Migration Gate, identify the files you have and the question y
 
 The comparison covers these specific tasks and versions. It does not establish market-wide uniqueness, comparative speed, customer adoption or willingness to pay. MIT tools permit uses that Migration Gate's software license does not; review the relevant license if redistribution or hosting matters to your project.
 
+## Additional supplied-file options reviewed 10 December 2026
+
+These are publisher-page observations, not executed comparisons, verified purchases or evidence of customer adoption. The earlier runtime checks above retain their original dates.
+
+- [Hisui Creation's Redirect Map Preflight](https://hisuicreation.gumroad.com/l/redirect-map-preflight) advertises a **US$12** standalone HTML download with map checks, route details, review CSV export and saved-review JSON. Its stated limits are 2,000 nonblank data rows and 1 MiB, with `source,target` or `Redirect from,Redirect to` headers. The page describes one-person or one-business use, including client projects, and excludes redistribution. It explicitly does not verify HTTP status, page existence or replacement relevance. We have not purchased, run or inspected the delivered ZIP; do not infer feature parity or missing capabilities beyond those published limits.
+- [Maris Stella's Redirect Map Checker](https://marisstella.app/redirect-map-check/) advertises free browser-based map checks, optional old/new URL inventories and rewritten-map downloads in several deployment formats. These are advertised outputs, not verified platform compatibility. Its documentation notes that platform limits were recalled from public help pages and may be outdated. We have not executed its analyzer, verified its privacy claims or tested an exported configuration. In any supplied-inventory workflow, a URL missing from the provided list is not by itself proof of a live HTTP 404.
+
+These options reinforce that local processing, graph checks and file exports alone do not establish a reason to pay US$49. Evaluate the exact input evidence, output format and license your handoff needs. Migration Gate's current report below shows its supplied-crawl and inventory findings; it does not establish that the kit is uniquely capable or better value for your team.
+
 ## Planning documents and workbooks
 
 Primary product pages checked on 1 December 2026 also describe alternatives for organizing a migration, beyond checking redirect graphs:
